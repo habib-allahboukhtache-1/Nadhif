@@ -155,7 +155,9 @@
     "claimToastTitle": "Cleanup claimed in demo mode",
     "claimToastBody": "Volunteer claims will sync in real time with Supabase in Phase 2.",
     "notFoundTitle": "Site not found",
-    "notFoundBody": "We could not find a demo site with that identifier."
+    "notFoundBody": "We could not find a demo site with that identifier.",
+    "pending": "Pending",
+    "reportedAt": "Reported"
   },
   "impact": {
     "title": "Community impact",

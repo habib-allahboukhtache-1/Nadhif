@@ -155,7 +155,9 @@
     "claimToastTitle": "Nettoyage réservé en mode démo",
     "claimToastBody": "Les réservations bénévoles se synchroniseront via Supabase en Phase 2.",
     "notFoundTitle": "Site introuvable",
-    "notFoundBody": "Aucun site de démonstration ne correspond à cet identifiant."
+    "notFoundBody": "Aucun site de démonstration ne correspond à cet identifiant.",
+    "pending": "En attente",
+    "reportedAt": "Signalé le"
   },
   "impact": {
     "title": "Impact communautaire",
