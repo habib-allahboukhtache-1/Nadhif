@@ -1,0 +1,50 @@
+{
+  "name": "@nadhif/web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "brand:export": "node scripts/export-brand.mjs"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "next-intl": "^4.17.4",
+    "next-themes": "^0.4.6",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.21.0",
+    "eslint-config-next": "^16.5.3",
+    "jsdom": "^26.0.0",
+    "postcss": "^8.5.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.2",
+    "vitest": "^5.1.2"
+  }
+}
