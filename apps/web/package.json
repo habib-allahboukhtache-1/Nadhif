@@ -11,6 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "brand:og": "node scripts/export-og.mjs",
+    "i18n:review": "node scripts/generate-i18n-review.mjs",
     "brand:export": "node scripts/export-brand.mjs"
   },
   "dependencies": {
