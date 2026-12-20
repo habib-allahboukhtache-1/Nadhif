@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Nadhif">
+  <path
+    d="M11 22A4 4 0 0 1 19 22A13 13 0 0 0 45 22A4 4 0 0 1 53 22C53 36.8 43.8 45.2 33.8 50.8Q32 51.8 30.2 50.8C20.2 45.2 11 36.8 11 22Z"
+    fill="#0B1A14"
+  />
+  <circle cx="32" cy="18" r="6.5" fill="#0B1A14" />
+</svg>
