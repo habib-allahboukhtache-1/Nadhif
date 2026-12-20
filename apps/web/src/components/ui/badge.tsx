@@ -21,8 +21,7 @@ const badgeVariants = cva(
 );
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof badgeVariants> {}
+  extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {}
 
 export function Badge({ className, variant, ...props }: BadgeProps) {
   return <span className={cn(badgeVariants({ variant }), className)} {...props} />;
@@ -65,7 +64,15 @@ const statusStyle: Record<SiteStatus, { color: string; className: string }> = {
   cleaned: { color: "var(--severity-1)", className: "bg-[var(--accent-soft)] text-accent" },
 };
 
-export function StatusBadge({ status, label, className }: { status: SiteStatus; label: string; className?: string }) {
+export function StatusBadge({
+  status,
+  label,
+  className,
+}: {
+  status: SiteStatus;
+  label: string;
+  className?: string;
+}) {
   const style = statusStyle[status];
   return (
     <span
@@ -75,7 +82,11 @@ export function StatusBadge({ status, label, className }: { status: SiteStatus; 
         className,
       )}
     >
-      <span aria-hidden="true" className="size-1.5 rounded-full" style={{ backgroundColor: style.color }} />
+      <span
+        aria-hidden="true"
+        className="size-1.5 rounded-full"
+        style={{ backgroundColor: style.color }}
+      />
       {label}
     </span>
   );

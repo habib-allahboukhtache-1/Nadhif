@@ -49,7 +49,10 @@ export function MapExplorer() {
   return (
     <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
       {/* Controls + ranked list */}
-      <GlassCard elevation={2} className="order-2 flex flex-col gap-4 p-4 lg:order-1 lg:max-h-[640px]">
+      <GlassCard
+        elevation={2}
+        className="order-2 flex flex-col gap-4 p-4 lg:order-1 lg:max-h-[640px]"
+      >
         <div className="space-y-2">
           <div className="relative">
             <Search
@@ -100,7 +103,12 @@ export function MapExplorer() {
             </span>
           </h2>
           {hasFilters ? (
-            <Button variant="ghost" size="sm" onClick={resetFilters} className="h-7 px-2 text-[11px]">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={resetFilters}
+              className="h-7 px-2 text-[11px]"
+            >
               <RotateCcw aria-hidden="true" className="size-3" />
               {t("map.resetFilters")}
             </Button>
@@ -118,7 +126,10 @@ export function MapExplorer() {
             }
           />
         ) : (
-          <ul className="flex flex-col gap-1.5 overflow-y-auto pe-1 lg:min-h-0 lg:flex-1" aria-label={t("map.listTitle")}>
+          <ul
+            className="flex flex-col gap-1.5 overflow-y-auto pe-1 lg:min-h-0 lg:flex-1"
+            aria-label={t("map.listTitle")}
+          >
             {filtered.map((site) => {
               const active = selected?.id === site.id;
               return (
@@ -142,7 +153,9 @@ export function MapExplorer() {
                       <span className="truncate text-xs font-semibold text-foreground">
                         {t(`sites.${site.titleKey}`)}
                       </span>
-                      <span className="ms-auto font-mono text-[10px] text-foreground-muted">{site.code}</span>
+                      <span className="ms-auto font-mono text-[10px] text-foreground-muted">
+                        {site.code}
+                      </span>
                     </div>
                     <div className="mt-1.5 flex items-center gap-2">
                       <StatusBadge status={site.status} label={t(`status.${site.status}`)} />
@@ -161,7 +174,10 @@ export function MapExplorer() {
 
       {/* Map canvas */}
       <div className="order-1 lg:order-2">
-        <GlassCard elevation={1} className="relative h-[380px] overflow-hidden p-1.5 sm:h-[460px] lg:h-[640px]">
+        <GlassCard
+          elevation={1}
+          className="relative h-[380px] overflow-hidden p-1.5 sm:h-[460px] lg:h-[640px]"
+        >
           <div className="relative h-full w-full overflow-hidden rounded-lg">
             <FauxMap
               sites={filtered}

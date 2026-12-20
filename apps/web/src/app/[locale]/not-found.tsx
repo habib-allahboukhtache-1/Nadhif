@@ -9,7 +9,9 @@ export default async function NotFound() {
     <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
       <LogoMark size="xl" />
       <p className="font-mono text-xs text-foreground-muted">404</p>
-      <h1 className="font-display text-2xl font-bold text-foreground">{t("detail.notFoundTitle")}</h1>
+      <h1 className="font-display text-2xl font-bold text-foreground">
+        {t("detail.notFoundTitle")}
+      </h1>
       <p className="max-w-sm text-sm text-foreground-muted">{t("detail.notFoundBody")}</p>
       <Button asChild variant="secondary">
         <Link href="/">{t("nav.home")}</Link>

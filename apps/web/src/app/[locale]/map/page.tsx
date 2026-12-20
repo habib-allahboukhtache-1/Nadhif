@@ -16,11 +16,7 @@ export default async function MapPage({ params }: { params: Promise<{ locale: st
 
   return (
     <div className="space-y-8">
-      <PageHeader
-        title={t("title")}
-        subtitle={t("subtitle")}
-        badge={<DemoBanner />}
-      />
+      <PageHeader title={t("title")} subtitle={t("subtitle")} badge={<DemoBanner />} />
       <MapExplorer />
     </div>
   );

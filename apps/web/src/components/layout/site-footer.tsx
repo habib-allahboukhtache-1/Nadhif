@@ -15,16 +15,32 @@ export async function SiteFooter() {
             <p className="max-w-xs text-sm text-foreground-muted">{t("footer.tagline")}</p>
           </div>
           <nav aria-label={t("footer.links")} className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <Link prefetch={false} href="/map" className="text-foreground-secondary transition-colors hover:text-accent">
+            <Link
+              prefetch={false}
+              href="/map"
+              className="text-foreground-secondary transition-colors hover:text-accent"
+            >
               {t("nav.map")}
             </Link>
-            <Link prefetch={false} href="/about" className="text-foreground-secondary transition-colors hover:text-accent">
+            <Link
+              prefetch={false}
+              href="/about"
+              className="text-foreground-secondary transition-colors hover:text-accent"
+            >
               {t("nav.about")}
             </Link>
-            <Link prefetch={false} href="/brand" className="text-foreground-secondary transition-colors hover:text-accent">
+            <Link
+              prefetch={false}
+              href="/brand"
+              className="text-foreground-secondary transition-colors hover:text-accent"
+            >
               {t("nav.brand")}
             </Link>
-            <Link prefetch={false} href="/design" className="text-foreground-secondary transition-colors hover:text-accent">
+            <Link
+              prefetch={false}
+              href="/design"
+              className="text-foreground-secondary transition-colors hover:text-accent"
+            >
               {t("nav.design")}
             </Link>
             <a

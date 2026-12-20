@@ -31,7 +31,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       <div className="grid gap-4 lg:grid-cols-2">
         <GlassCard elevation={1} className="space-y-3 p-6">
-          <h2 className="font-display text-lg font-semibold text-foreground">{ta("problemTitle")}</h2>
+          <h2 className="font-display text-lg font-semibold text-foreground">
+            {ta("problemTitle")}
+          </h2>
           <p className="text-sm leading-relaxed text-foreground-muted">{ta("problemBody")}</p>
         </GlassCard>
         <GlassCard elevation={1} className="space-y-3 p-6">
@@ -39,16 +41,23 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <p className="text-sm leading-relaxed text-foreground-muted">{ta("howBody")}</p>
         </GlassCard>
         <GlassCard elevation={1} className="space-y-3 p-6">
-          <h2 className="font-display text-lg font-semibold text-foreground">{ta("successTitle")}</h2>
+          <h2 className="font-display text-lg font-semibold text-foreground">
+            {ta("successTitle")}
+          </h2>
           <p className="text-sm leading-relaxed text-foreground-muted">{ta("successBody")}</p>
         </GlassCard>
         <GlassCard elevation={2} className="space-y-4 p-6">
-          <h2 className="font-display text-lg font-semibold text-foreground">{ta("constraintsTitle")}</h2>
+          <h2 className="font-display text-lg font-semibold text-foreground">
+            {ta("constraintsTitle")}
+          </h2>
           <ul className="space-y-3">
             {problemPoints.map((point) => {
               const Icon = point.icon;
               return (
-                <li key={point.key} className="flex items-start gap-3 text-sm text-foreground-secondary">
+                <li
+                  key={point.key}
+                  className="flex items-start gap-3 text-sm text-foreground-secondary"
+                >
                   <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-accent">
                     <Icon aria-hidden="true" className="size-3.5" />
                   </span>

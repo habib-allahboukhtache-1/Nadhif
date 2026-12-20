@@ -18,20 +18,20 @@ export function Tooltip({
   return (
     <TooltipPrimitive.Provider delayDuration={200}>
       <TooltipPrimitive.Root>
-      <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
-      <TooltipPrimitive.Portal>
-        <TooltipPrimitive.Content
-          side={side}
-          sideOffset={6}
-          className={cn(
-            "glass-3 z-50 max-w-64 rounded-md px-3 py-2 text-xs leading-relaxed text-foreground shadow-lg",
-            "data-[state=delayed-open]:animate-in data-[state=closed]:animate-out",
-          )}
-        >
-          {content}
-          <TooltipPrimitive.Arrow className="fill-[var(--glass-3-solid)]" />
-        </TooltipPrimitive.Content>
-      </TooltipPrimitive.Portal>
+        <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
+        <TooltipPrimitive.Portal>
+          <TooltipPrimitive.Content
+            side={side}
+            sideOffset={6}
+            className={cn(
+              "glass-3 z-50 max-w-64 rounded-md px-3 py-2 text-xs leading-relaxed text-foreground shadow-lg",
+              "data-[state=delayed-open]:animate-in data-[state=closed]:animate-out",
+            )}
+          >
+            {content}
+            <TooltipPrimitive.Arrow className="fill-[var(--glass-3-solid)]" />
+          </TooltipPrimitive.Content>
+        </TooltipPrimitive.Portal>
       </TooltipPrimitive.Root>
     </TooltipPrimitive.Provider>
   );

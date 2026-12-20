@@ -33,7 +33,11 @@ export function LogoMark({
         ? "currentColor"
         : `url(#${BRAND_GRADIENT_IDS.bowlDark})`;
   const dot =
-    tone === "light" ? "#10B981" : tone === "mono" ? "currentColor" : `url(#${BRAND_GRADIENT_IDS.dotDark})`;
+    tone === "light"
+      ? "#10B981"
+      : tone === "mono"
+        ? "currentColor"
+        : `url(#${BRAND_GRADIENT_IDS.dotDark})`;
 
   return (
     <svg
@@ -70,7 +74,11 @@ export function Logo({
   const wordmarkClass =
     tone === "light" ? "text-[#0B1A14]" : tone === "dark" ? "text-[#EDF5F1]" : "text-foreground";
   const secondaryClass =
-    tone === "light" ? "text-[#3C5449]" : tone === "dark" ? "text-[#A6B8AF]" : "text-foreground-secondary";
+    tone === "light"
+      ? "text-[#3C5449]"
+      : tone === "dark"
+        ? "text-[#A6B8AF]"
+        : "text-foreground-secondary";
 
   if (variant === "mark") {
     return <LogoMark size={size} tone={tone} className={className} />;
@@ -80,7 +88,9 @@ export function Logo({
     return (
       <span className={cn("inline-flex flex-col items-center gap-2 text-center", className)}>
         <LogoMark size="xl" tone={tone} />
-        <span className={cn("font-display text-2xl font-bold tracking-tight", wordmarkClass)}>Nadhif</span>
+        <span className={cn("font-display text-2xl font-bold tracking-tight", wordmarkClass)}>
+          Nadhif
+        </span>
         <span lang="ar" dir="rtl" className={cn("font-arabic text-base", secondaryClass)}>
           {arabicName}
         </span>
@@ -93,7 +103,9 @@ export function Logo({
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark size={size} tone={tone} />
       <span className="inline-flex flex-col leading-none">
-        <span className={cn("font-display text-lg font-bold tracking-tight", wordmarkClass)}>Nadhif</span>
+        <span className={cn("font-display text-lg font-bold tracking-tight", wordmarkClass)}>
+          Nadhif
+        </span>
         {variant === "bilingual" ? (
           <span lang="ar" dir="rtl" className={cn("mt-0.5 font-arabic text-xs", secondaryClass)}>
             {arabicName}

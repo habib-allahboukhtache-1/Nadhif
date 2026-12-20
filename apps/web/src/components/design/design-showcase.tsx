@@ -5,11 +5,23 @@ import { useTranslations } from "next-intl";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Badge, SeverityBadge, StatusBadge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { ErrorState } from "@/components/ui/error-state";
 import { Input, Label } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -48,7 +60,11 @@ export function DesignShowcase() {
             </div>
             <div>
               <Label htmlFor="demo-select">{t("report.categoryLabel")}</Label>
-              <Select id="demo-select" value={category} onChange={(e) => setCategory(e.target.value)}>
+              <Select
+                id="demo-select"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
                 {Object.entries(categoryLabels).map(([key, label]) => (
                   <option key={key} value={key}>
                     {label}
@@ -65,7 +81,11 @@ export function DesignShowcase() {
             </TabsList>
             <TabsContent value="severity" className="flex flex-wrap gap-1.5">
               {[1, 2, 3, 4, 5].map((level) => (
-                <SeverityBadge key={level} level={level as 1 | 2 | 3 | 4 | 5} label={t(`severity.${level as 1 | 2 | 3 | 4 | 5}`)} />
+                <SeverityBadge
+                  key={level}
+                  level={level as 1 | 2 | 3 | 4 | 5}
+                  label={t(`severity.${level as 1 | 2 | 3 | 4 | 5}`)}
+                />
               ))}
             </TabsContent>
             <TabsContent value="status" className="flex flex-wrap gap-1.5">
@@ -140,8 +160,15 @@ export function DesignShowcase() {
         <div className="mt-4 flex flex-wrap items-center justify-around gap-4">
           {[1, 2, 3, 4, 5].map((level) => (
             <div key={level} className="flex flex-col items-center gap-2">
-              <SeverityRing level={level as 1 | 2 | 3 | 4 | 5} score={level * 18} size={82} strokeWidth={7} />
-              <span className="text-[10px] text-foreground-muted">{t(`severity.${level as 1 | 2 | 3 | 4 | 5}`)}</span>
+              <SeverityRing
+                level={level as 1 | 2 | 3 | 4 | 5}
+                score={level * 18}
+                size={82}
+                strokeWidth={7}
+              />
+              <span className="text-[10px] text-foreground-muted">
+                {t(`severity.${level as 1 | 2 | 3 | 4 | 5}`)}
+              </span>
             </div>
           ))}
         </div>
@@ -151,7 +178,12 @@ export function DesignShowcase() {
       <div className="grid gap-3 sm:grid-cols-3">
         <StatTile label={t("impact.reports")} value={48} icon={<Layers className="size-4" />} />
         <StatTile label={t("impact.volume")} value={142} suffix="m³" decimals={0} />
-        <StatTile label={t("impact.medianClear")} value={29} suffix={t("impact.hours")} accent="var(--warning)" />
+        <StatTile
+          label={t("impact.medianClear")}
+          value={29}
+          suffix={t("impact.hours")}
+          accent="var(--warning)"
+        />
       </div>
 
       {/* Before/after + detection */}
@@ -170,7 +202,11 @@ export function DesignShowcase() {
         <div className="glass-1 glass-grain space-y-3 rounded-xl p-4">
           <h3 className="text-sm font-semibold text-foreground">{t("detail.detectionsTitle")}</h3>
           {site ? (
-            <DetectionOverlay detections={site.detections} categoryLabels={categoryLabels} className="aspect-[16/10]">
+            <DetectionOverlay
+              detections={site.detections}
+              categoryLabels={categoryLabels}
+              className="aspect-[16/10]"
+            >
               <SiteScene variant={site.sceneVariant} label="detection demo" />
             </DetectionOverlay>
           ) : null}

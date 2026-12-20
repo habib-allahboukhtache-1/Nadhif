@@ -1,7 +1,11 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export function Input({ className, type = "text", ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
+export function Input({
+  className,
+  type = "text",
+  ...props
+}: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
       type={type}
@@ -32,7 +36,10 @@ export function Textarea({
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={cn("mb-1.5 block text-xs font-semibold tracking-wide text-foreground-secondary", className)}
+      className={cn(
+        "mb-1.5 block text-xs font-semibold tracking-wide text-foreground-secondary",
+        className,
+      )}
       {...props}
     />
   );

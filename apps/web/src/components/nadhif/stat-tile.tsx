@@ -64,7 +64,13 @@ export function StatTile({
     <div
       ref={ref}
       className={cn("glass-1 glass-grain rounded-xl p-5", className)}
-      style={accent ? ({ borderColor: `color-mix(in oklab, ${accent} 30%, transparent)` } as React.CSSProperties) : undefined}
+      style={
+        accent
+          ? ({
+              borderColor: `color-mix(in oklab, ${accent} 30%, transparent)`,
+            } as React.CSSProperties)
+          : undefined
+      }
     >
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-medium text-foreground-muted">{label}</p>
@@ -77,7 +83,9 @@ export function StatTile({
       <p className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground tabular-nums">
         {prefix}
         <span ref={valueRef}>{formatter(value, decimals)}</span>
-        {suffix ? <span className="ms-1 text-base font-medium text-foreground-muted">{suffix}</span> : null}
+        {suffix ? (
+          <span className="ms-1 text-base font-medium text-foreground-muted">{suffix}</span>
+        ) : null}
       </p>
       {hint ? <p className="mt-1 text-[11px] text-foreground-muted">{hint}</p> : null}
     </div>

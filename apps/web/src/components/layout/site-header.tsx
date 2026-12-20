@@ -17,14 +17,21 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 w-full pt-3">
       <div className="mx-auto w-full max-w-6xl px-4">
         <div className="glass-2 glass-grain flex h-14 items-center gap-2 rounded-full px-3 sm:px-4">
-          <Link prefetch={false} href="/" aria-label={t("brand.name")} className="rounded-full focus-visible:outline-none">
+          <Link
+            prefetch={false}
+            href="/"
+            aria-label={t("brand.name")}
+            className="rounded-full focus-visible:outline-none"
+          >
             <Logo variant="horizontal" size="md" arabicName={t("brand.arabicName")} />
           </Link>
 
           <nav aria-label="Primary" className="mx-auto hidden items-center gap-0.5 lg:flex">
             {ALL_NAV.map((item) => {
               const active =
-                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
               return (
                 <Link
                   key={item.href}

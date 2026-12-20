@@ -24,12 +24,7 @@ export function GlassCard({
 }: GlassCardProps) {
   return (
     <Comp
-      className={cn(
-        elevationClass[elevation],
-        grain && "glass-grain",
-        "rounded-xl",
-        className,
-      )}
+      className={cn(elevationClass[elevation], grain && "glass-grain", "rounded-xl", className)}
       {...props}
     />
   );

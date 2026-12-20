@@ -49,10 +49,27 @@ function CoastBackdrop() {
     <g>
       <rect width="800" height="210" fill="var(--bg-canvas)" />
       <circle cx="640" cy="86" r="44" fill="var(--warning)" opacity="0.28" />
-      <path d="M0 210 C180 196 260 224 400 212 S660 196 800 214 V300 H0 Z" fill="var(--info)" opacity="0.2" />
-      <path d="M0 240 C160 228 300 252 430 240 S680 226 800 244" stroke="var(--info)" strokeWidth="3" opacity="0.35" fill="none" />
-      <path d="M0 210 C220 190 360 234 560 208 S740 196 800 208 V500 H0 Z" fill="var(--bg-canvas)" />
-      <path d="M0 210 C220 190 360 234 560 208 S740 196 800 208 V240 C600 226 420 254 260 232 S100 222 0 246 Z" fill="var(--accent)" opacity="0.08" />
+      <path
+        d="M0 210 C180 196 260 224 400 212 S660 196 800 214 V300 H0 Z"
+        fill="var(--info)"
+        opacity="0.2"
+      />
+      <path
+        d="M0 240 C160 228 300 252 430 240 S680 226 800 244"
+        stroke="var(--info)"
+        strokeWidth="3"
+        opacity="0.35"
+        fill="none"
+      />
+      <path
+        d="M0 210 C220 190 360 234 560 208 S740 196 800 208 V500 H0 Z"
+        fill="var(--bg-canvas)"
+      />
+      <path
+        d="M0 210 C220 190 360 234 560 208 S740 196 800 208 V240 C600 226 420 254 260 232 S100 222 0 246 Z"
+        fill="var(--accent)"
+        opacity="0.08"
+      />
       <g stroke="var(--fg-primary)" strokeWidth="5" opacity="0.35" strokeLinecap="round">
         <path d="M80 300 V400 M80 320 H180 M180 320 V400" />
         <path d="M300 310 V400 M300 330 H400 M400 330 V400" />
@@ -72,8 +89,18 @@ function WadiBackdrop() {
     <g>
       <rect width="800" height="500" fill="var(--bg-canvas-elevated)" />
       <path d="M0 120 Q200 80 380 140 T800 110 V500 H0 Z" fill="var(--accent)" opacity="0.05" />
-      <path d="M260 500 C300 380 240 300 330 210 S520 130 500 0 H800 V500 Z" fill="var(--info)" opacity="0.14" />
-      <path d="M290 500 C330 380 272 312 356 226 S532 146 516 0" stroke="var(--info)" strokeWidth="4" opacity="0.3" fill="none" />
+      <path
+        d="M260 500 C300 380 240 300 330 210 S520 130 500 0 H800 V500 Z"
+        fill="var(--info)"
+        opacity="0.14"
+      />
+      <path
+        d="M290 500 C330 380 272 312 356 226 S532 146 516 0"
+        stroke="var(--info)"
+        strokeWidth="4"
+        opacity="0.3"
+        fill="none"
+      />
       <g stroke="var(--accent)" strokeWidth="3" opacity="0.22" fill="none">
         <path d="M0 220 C160 200 260 260 420 230" />
         <path d="M0 300 C140 280 220 330 330 300" />
@@ -125,7 +152,13 @@ function ParkBackdrop() {
         <ellipse cx="400" cy="430" rx="380" ry="90" />
         <ellipse cx="650" cy="300" rx="180" ry="90" />
       </g>
-      <path d="M330 500 C360 380 300 330 380 250 S560 180 540 80" fill="var(--bg-canvas)" stroke="var(--border-subtle)" strokeWidth="4" opacity="0.9" />
+      <path
+        d="M330 500 C360 380 300 330 380 250 S560 180 540 80"
+        fill="var(--bg-canvas)"
+        stroke="var(--border-subtle)"
+        strokeWidth="4"
+        opacity="0.9"
+      />
       {[120, 260, 620, 720].map((x, index) => (
         <g key={x} opacity={index % 2 === 0 ? 0.55 : 0.4}>
           <rect x={x - 6} y="200" width="12" height="90" rx="6" fill="#6B5B3E" />
@@ -147,12 +180,22 @@ function MarketBackdrop() {
       <g opacity="0.5">
         <path d="M60 120 H300 V210 H60 Z" fill="var(--severe)" opacity="0.2" />
         <path d="M60 120 H300" stroke="var(--severe)" strokeWidth="6" opacity="0.35" />
-        <path d="M100 120 V210 M160 120 V210 M220 120 V210 M280 120 V210" stroke="var(--severe)" strokeWidth="8" opacity="0.18" />
+        <path
+          d="M100 120 V210 M160 120 V210 M220 120 V210 M280 120 V210"
+          stroke="var(--severe)"
+          strokeWidth="8"
+          opacity="0.18"
+        />
       </g>
       <g opacity="0.45">
         <path d="M500 100 H740 V180 H500 Z" fill="var(--info)" opacity="0.18" />
         <path d="M500 100 H740" stroke="var(--info)" strokeWidth="6" opacity="0.3" />
-        <path d="M540 100 V180 M600 100 V180 M660 100 V180 M720 100 V180" stroke="var(--info)" strokeWidth="8" opacity="0.16" />
+        <path
+          d="M540 100 V180 M600 100 V180 M660 100 V180 M720 100 V180"
+          stroke="var(--info)"
+          strokeWidth="8"
+          opacity="0.16"
+        />
       </g>
       <rect y="260" width="800" height="240" fill="var(--fg-primary)" opacity="0.08" />
       <g fill="var(--fg-primary)" opacity="0.16">
@@ -196,9 +239,21 @@ function WastePile() {
       <polygon points="270,420 310,360 350,378 358,420" fill="#A3ACA6" />
       <polygon points="240,400 268,350 292,358 300,400" fill="#77817B" opacity="0.7" />
       {/* plastic bags */}
-      <path d="M350 420 Q336 372 380 352 Q420 330 440 372 Q470 396 452 420 Z" fill="#D8E4DE" opacity="0.9" />
-      <path d="M370 420 Q364 386 398 374 Q426 366 434 396 Q444 410 430 420 Z" fill="#BCCBC3" opacity="0.85" />
-      <path d="M150 424 Q144 392 176 380 Q204 372 214 398 Q226 414 208 424 Z" fill="#E3EAE6" opacity="0.9" />
+      <path
+        d="M350 420 Q336 372 380 352 Q420 330 440 372 Q470 396 452 420 Z"
+        fill="#D8E4DE"
+        opacity="0.9"
+      />
+      <path
+        d="M370 420 Q364 386 398 374 Q426 366 434 396 Q444 410 430 420 Z"
+        fill="#BCCBC3"
+        opacity="0.85"
+      />
+      <path
+        d="M150 424 Q144 392 176 380 Q204 372 214 398 Q226 414 208 424 Z"
+        fill="#E3EAE6"
+        opacity="0.9"
+      />
       {/* crates */}
       <g transform="rotate(-8 470 402)">
         <rect x="430" y="374" width="96" height="52" rx="4" fill="#A9743F" />
@@ -227,7 +282,11 @@ function WastePile() {
         <rect x="420" y="408" width="12" height="18" rx="4" transform="rotate(-30 426 417)" />
       </g>
       {/* plastic sheet */}
-      <path d="M560 426 Q584 396 626 402 Q660 408 656 430 Q620 440 580 436 Z" fill="#D8E4DE" opacity="0.35" />
+      <path
+        d="M560 426 Q584 396 626 402 Q660 408 656 430 Q620 440 580 436 Z"
+        fill="#D8E4DE"
+        opacity="0.35"
+      />
       {/* flies / specks */}
       <g fill="var(--fg-primary)" opacity="0.3">
         <circle cx="380" cy="336" r="2" />
@@ -246,7 +305,11 @@ function CleanGround() {
       <g>
         <path d="M400 432 V382" stroke="#4F7A3A" strokeWidth="6" strokeLinecap="round" />
         <path d="M400 400 Q362 396 354 366 Q390 362 400 392 Z" fill="var(--accent)" opacity="0.8" />
-        <path d="M400 392 Q436 384 444 356 Q410 354 400 382 Z" fill="var(--accent)" opacity="0.65" />
+        <path
+          d="M400 392 Q436 384 444 356 Q410 354 400 382 Z"
+          fill="var(--accent)"
+          opacity="0.65"
+        />
       </g>
       {/* small flowers */}
       <g>

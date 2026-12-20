@@ -31,7 +31,11 @@ export function CommandPaletteDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="top-[18%] max-w-xl translate-y-0 p-0">
         <DialogTitle className="sr-only">{t("nav.openPalette")}</DialogTitle>
-        <Command loop className="flex flex-col overflow-hidden rounded-2xl" label={t("nav.openPalette")}>
+        <Command
+          loop
+          className="flex flex-col overflow-hidden rounded-2xl"
+          label={t("nav.openPalette")}
+        >
           <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] px-4">
             <Search aria-hidden="true" className="size-4 shrink-0 text-foreground-muted" />
             <Command.Input
@@ -79,7 +83,9 @@ export function CommandPaletteDialog({
                 >
                   <LogoMark size="sm" className="size-4" />
                   <span className="truncate">{t(`sites.${site.titleKey}`)}</span>
-                  <span className="ms-auto font-mono text-[10px] text-foreground-muted">{site.code}</span>
+                  <span className="ms-auto font-mono text-[10px] text-foreground-muted">
+                    {site.code}
+                  </span>
                 </Command.Item>
               ))}
             </Command.Group>

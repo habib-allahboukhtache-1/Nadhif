@@ -19,7 +19,9 @@ export function MobileTabBar() {
           const Icon = item.icon;
           const isReport = item.key === "report";
           const active =
-            item.href === "/" ? pathname === "/" : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
+            item.href === "/"
+              ? pathname === "/"
+              : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
 
           if (isReport) {
             return (
@@ -33,7 +35,9 @@ export function MobileTabBar() {
                 <span className="flex size-13 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-[0_10px_28px_-6px_var(--accent-glow)] ring-4 ring-[var(--bg-canvas)] transition-transform duration-200 active:scale-95">
                   <Icon aria-hidden="true" className="size-6" />
                 </span>
-                <span className="text-[10px] font-medium text-foreground-secondary">{t("nav.report")}</span>
+                <span className="text-[10px] font-medium text-foreground-secondary">
+                  {t("nav.report")}
+                </span>
               </Link>
             );
           }

@@ -26,7 +26,14 @@ import { toast } from "@/components/ui/toast";
 import { DetectionOverlay } from "./detection-overlay";
 import { SiteScene } from "./site-scene";
 
-const CATEGORIES: WasteCategory[] = ["plastic", "construction", "household", "metal", "organic", "mixed"];
+const CATEGORIES: WasteCategory[] = [
+  "plastic",
+  "construction",
+  "household",
+  "metal",
+  "organic",
+  "mixed",
+];
 const DEMO_COORDS = { lat: 36.7538, lng: 3.0588 };
 const DEMO_SITE = DEMO_SITES[3] ?? DEMO_SITES[0];
 
@@ -95,14 +102,20 @@ export function ReportWizard() {
         <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-[var(--accent-soft)] text-accent">
           <CheckCircle2 aria-hidden="true" className="size-7" />
         </span>
-        <h2 className="mt-4 font-display text-xl font-bold text-foreground">{t("report.successTitle")}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{t("report.successBody")}</p>
+        <h2 className="mt-4 font-display text-xl font-bold text-foreground">
+          {t("report.successTitle")}
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
+          {t("report.successBody")}
+        </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Button onClick={restart} variant="secondary">
             {t("report.startAnother")}
           </Button>
           <Button asChild>
-            <Link prefetch={false} href="/map">{t("map.title")}</Link>
+            <Link prefetch={false} href="/map">
+              {t("map.title")}
+            </Link>
           </Button>
         </div>
       </GlassCard>
@@ -154,7 +167,9 @@ export function ReportWizard() {
       {step === 1 ? (
         <GlassCard elevation={2} className="space-y-4 p-5 sm:p-6">
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground">{t("report.uploadTitle")}</h2>
+            <h2 className="font-display text-lg font-semibold text-foreground">
+              {t("report.uploadTitle")}
+            </h2>
             <p className="mt-1 text-sm text-foreground-muted">{t("report.uploadHint")}</p>
           </div>
 
@@ -166,7 +181,11 @@ export function ReportWizard() {
               />
             ) : photo?.kind === "upload" ? (
               // eslint-disable-next-line @next/next/no-img-element -- local blob preview, not a remote image
-              <img src={photo.url} alt={t("report.uploadTitle")} className="h-full w-full object-cover" />
+              <img
+                src={photo.url}
+                alt={t("report.uploadTitle")}
+                className="h-full w-full object-cover"
+              />
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-2 text-foreground-muted">
                 <ImageUp aria-hidden="true" className="size-8" />
@@ -196,7 +215,9 @@ export function ReportWizard() {
       {step === 2 ? (
         <GlassCard elevation={2} className="space-y-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-lg font-semibold text-foreground">{t("report.step2")}</h2>
+            <h2 className="font-display text-lg font-semibold text-foreground">
+              {t("report.step2")}
+            </h2>
             <div className="flex gap-2">
               <Button variant="secondary" size="sm" onClick={() => setScanKey((key) => key + 1)}>
                 <RotateCcw aria-hidden="true" />
@@ -227,7 +248,9 @@ export function ReportWizard() {
 
           <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
             <div className="space-y-2">
-              <h3 className="text-xs font-semibold text-foreground-secondary">{t("report.detectedItems")}</h3>
+              <h3 className="text-xs font-semibold text-foreground-secondary">
+                {t("report.detectedItems")}
+              </h3>
               <ul className="space-y-1.5">
                 {detections.map((detection) => (
                   <li
@@ -246,7 +269,9 @@ export function ReportWizard() {
               </ul>
             </div>
             <div className="flex flex-col justify-center rounded-lg bg-[var(--accent-soft)] px-4 py-3 text-center">
-              <span className="text-[10px] font-medium text-foreground-muted">{t("report.estimatedVolume")}</span>
+              <span className="text-[10px] font-medium text-foreground-muted">
+                {t("report.estimatedVolume")}
+              </span>
               <span className="font-mono text-2xl font-semibold tabular-nums text-accent">
                 {DEMO_SITE?.estimatedVolumeM3 ?? 5.1}
                 <span className="ms-1 text-xs">m³</span>
@@ -259,7 +284,9 @@ export function ReportWizard() {
 
       {step === 3 ? (
         <GlassCard elevation={2} className="space-y-4 p-5 sm:p-6">
-          <h2 className="font-display text-lg font-semibold text-foreground">{t("report.step3")}</h2>
+          <h2 className="font-display text-lg font-semibold text-foreground">
+            {t("report.step3")}
+          </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor={categoryId}>{t("report.categoryLabel")}</Label>

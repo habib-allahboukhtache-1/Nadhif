@@ -11,7 +11,12 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
  * Glass card that tracks the pointer and reveals a soft radial sheen.
  * Uses CSS custom properties so the visual update stays on the compositor.
  */
-export function SpotlightCard({ className, elevation = 1, children, ...props }: SpotlightCardProps) {
+export function SpotlightCard({
+  className,
+  elevation = 1,
+  children,
+  ...props
+}: SpotlightCardProps) {
   const ref = React.useRef<HTMLDivElement>(null);
 
   function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {

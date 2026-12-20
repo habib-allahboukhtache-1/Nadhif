@@ -57,7 +57,10 @@ export function StepTimeline({
               {!isLast ? (
                 <span
                   aria-hidden="true"
-                  className={cn("w-px flex-1", event ? "bg-[var(--accent)]/35" : "bg-[var(--border-subtle)]")}
+                  className={cn(
+                    "w-px flex-1",
+                    event ? "bg-[var(--accent)]/35" : "bg-[var(--border-subtle)]",
+                  )}
                 />
               ) : null}
             </div>
@@ -72,7 +75,10 @@ export function StepTimeline({
                   {statusLabels[status]}
                 </p>
                 {event ? (
-                  <time dateTime={event.dateIso} className="font-mono text-[10px] text-foreground-muted">
+                  <time
+                    dateTime={event.dateIso}
+                    className="font-mono text-[10px] text-foreground-muted"
+                  >
                     {formatter.format(new Date(event.dateIso))}
                   </time>
                 ) : (

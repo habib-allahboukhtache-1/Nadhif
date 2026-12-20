@@ -63,7 +63,7 @@ for (const section of sections) {
 lines.push(
   "## RTL & typography notes",
   "",
-  "- Arabic strings are rendered with `dir=\"rtl\"` at the document level and the IBM Plex Sans Arabic font.",
+  '- Arabic strings are rendered with `dir="rtl"` at the document level and the IBM Plex Sans Arabic font.',
   "- All layout spacing uses CSS logical properties (`ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`) so the Arabic UI mirrors automatically.",
   "- Latin brand name **Nadhif** intentionally stays in Latin script inside Arabic copy; the Arabic name **نظيف** is shown alongside it in the brand lockup.",
   "- Numbers and coordinates stay in Western digits with `tabular-nums` for readability; the map remains geographically oriented (never mirrored) in RTL.",

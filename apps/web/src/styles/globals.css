@@ -115,8 +115,7 @@
   --glass-border-strong: rgba(237, 245, 241, 0.2);
   --glass-highlight: rgba(255, 255, 255, 0.14);
   --glass-shadow-1: 0 10px 30px -14px rgba(0, 0, 0, 0.55);
-  --glass-shadow-2:
-    0 20px 50px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(52, 229, 157, 0.05) inset;
+  --glass-shadow-2: 0 20px 50px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(52, 229, 157, 0.05) inset;
   --glass-shadow-3:
     0 32px 72px -20px rgba(0, 0, 0, 0.78), 0 10px 32px -12px rgba(52, 229, 157, 0.12);
   --glass-sheen: rgba(52, 229, 157, 0.11);

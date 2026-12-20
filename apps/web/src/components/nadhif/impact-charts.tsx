@@ -138,7 +138,9 @@ export function CategoryBreakdownChart({
         {rows.map((row) => (
           <li key={row.category} className="space-y-1.5">
             <div className="flex items-center justify-between gap-3 text-xs">
-              <span className="text-foreground-secondary">{categoryLabels[row.category] ?? row.category}</span>
+              <span className="text-foreground-secondary">
+                {categoryLabels[row.category] ?? row.category}
+              </span>
               <span className="font-mono tabular-nums text-foreground-muted">{row.count}</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-[var(--border-subtle)]">

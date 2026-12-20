@@ -34,9 +34,21 @@ export function FauxMap({
         <rect width="800" height="500" fill="var(--bg-canvas-elevated)" />
 
         {/* parks */}
-        <path d="M60 70 Q150 40 210 110 T170 230 Q80 250 50 170 Z" fill="var(--accent)" opacity="0.07" />
-        <path d="M600 300 Q690 280 740 350 T680 450 Q600 440 580 370 Z" fill="var(--accent)" opacity="0.06" />
-        <path d="M330 30 Q400 20 430 70 T390 130 Q330 120 310 80 Z" fill="var(--accent)" opacity="0.05" />
+        <path
+          d="M60 70 Q150 40 210 110 T170 230 Q80 250 50 170 Z"
+          fill="var(--accent)"
+          opacity="0.07"
+        />
+        <path
+          d="M600 300 Q690 280 740 350 T680 450 Q600 440 580 370 Z"
+          fill="var(--accent)"
+          opacity="0.06"
+        />
+        <path
+          d="M330 30 Q400 20 430 70 T390 130 Q330 120 310 80 Z"
+          fill="var(--accent)"
+          opacity="0.05"
+        />
 
         {/* river */}
         <path
@@ -132,7 +144,11 @@ export function FauxMap({
 
         if (!onSelect) {
           return (
-            <span key={site.id} className="absolute -translate-x-1/2 -translate-y-1/2" style={pinStyle}>
+            <span
+              key={site.id}
+              className="absolute -translate-x-1/2 -translate-y-1/2"
+              style={pinStyle}
+            >
               {dot}
             </span>
           );

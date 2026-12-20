@@ -14,7 +14,8 @@ const buttonVariants = cva(
           "glass-1 text-foreground hover:border-[var(--glass-border-strong)] hover:bg-[var(--glass-2-bg)]",
         outline:
           "border border-[var(--border-strong)] bg-transparent text-foreground hover:bg-[var(--accent-soft)] hover:border-accent",
-        ghost: "bg-transparent text-foreground-secondary hover:bg-[var(--accent-soft)] hover:text-foreground",
+        ghost:
+          "bg-transparent text-foreground-secondary hover:bg-[var(--accent-soft)] hover:text-foreground",
         soft: "bg-[var(--accent-soft)] text-accent hover:bg-[color-mix(in_oklab,var(--accent-soft),var(--accent)_8%)]",
         danger: "bg-severe text-white hover:opacity-90",
       },
@@ -34,8 +35,7 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 

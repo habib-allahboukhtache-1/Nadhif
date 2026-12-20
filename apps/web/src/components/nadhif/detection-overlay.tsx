@@ -74,8 +74,8 @@ export function DetectionOverlay({
       <ul className="sr-only">
         {detections.map((d) => (
           <li key={d.id}>
-            {categoryLabels[d.labelKey] ?? d.labelKey} · {Math.round(d.confidence * 100)}% · severity{" "}
-            {d.severity}
+            {categoryLabels[d.labelKey] ?? d.labelKey} · {Math.round(d.confidence * 100)}% ·
+            severity {d.severity}
           </li>
         ))}
       </ul>

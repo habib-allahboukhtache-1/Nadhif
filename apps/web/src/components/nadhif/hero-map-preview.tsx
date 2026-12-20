@@ -19,8 +19,21 @@ function StaticRing({ score, label }: { score: number; label: string }) {
       className="relative inline-flex shrink-0 items-center justify-center"
       style={{ width: size, height: size }}
     >
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--border-subtle)" strokeWidth={stroke} />
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        aria-hidden="true"
+        className="-rotate-90"
+      >
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="var(--border-subtle)"
+          strokeWidth={stroke}
+        />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -31,12 +44,18 @@ function StaticRing({ score, label }: { score: number; label: string }) {
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
-          style={{ filter: "drop-shadow(0 0 5px color-mix(in oklab, var(--severity-5) 45%, transparent))" }}
+          style={{
+            filter: "drop-shadow(0 0 5px color-mix(in oklab, var(--severity-5) 45%, transparent))",
+          }}
         />
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-mono text-sm font-semibold tabular-nums text-foreground">{score}</span>
-        <span className="max-w-[80%] text-center text-[8px] leading-tight text-foreground-muted">{label}</span>
+        <span className="font-mono text-sm font-semibold tabular-nums text-foreground">
+          {score}
+        </span>
+        <span className="max-w-[80%] text-center text-[8px] leading-tight text-foreground-muted">
+          {label}
+        </span>
       </span>
     </div>
   );
@@ -70,7 +89,9 @@ export function HeroMapPreview() {
           <span className="flex size-7 items-center justify-center rounded-full bg-[var(--accent-soft)] text-accent">
             <ScanLine aria-hidden="true" className="size-3.5" />
           </span>
-          <p className="text-[11px] font-semibold leading-tight text-foreground">{t("landing.floatingDetected")}</p>
+          <p className="text-[11px] font-semibold leading-tight text-foreground">
+            {t("landing.floatingDetected")}
+          </p>
         </div>
         <ul className="mt-2.5 space-y-1.5">
           {[
@@ -78,14 +99,19 @@ export function HeroMapPreview() {
             { key: "plastic", level: 4, pct: 88 },
             { key: "metal", level: 3, pct: 79 },
           ].map((item) => (
-            <li key={item.key} className="flex items-center gap-2 text-[10px] text-foreground-secondary">
+            <li
+              key={item.key}
+              className="flex items-center gap-2 text-[10px] text-foreground-secondary"
+            >
               <span
                 aria-hidden="true"
                 className="size-1.5 rounded-full"
                 style={{ backgroundColor: `var(--severity-${item.level})` }}
               />
               <span className="truncate">{t(`categories.${item.key}`)}</span>
-              <span className="ms-auto font-mono tabular-nums text-foreground-muted">{item.pct}%</span>
+              <span className="ms-auto font-mono tabular-nums text-foreground-muted">
+                {item.pct}%
+              </span>
             </li>
           ))}
         </ul>
@@ -99,7 +125,9 @@ export function HeroMapPreview() {
         <StaticRing score={92} label={t("detail.priorityScore")} />
         <div className="pe-1">
           <p className="text-[10px] font-semibold text-foreground">NDH-104</p>
-          <p className="mt-0.5 max-w-28 text-[9px] leading-tight text-foreground-muted">{t("sites.site01")}</p>
+          <p className="mt-0.5 max-w-28 text-[9px] leading-tight text-foreground-muted">
+            {t("sites.site01")}
+          </p>
         </div>
       </div>
 
@@ -109,8 +137,13 @@ export function HeroMapPreview() {
         style={{ animationDelay: "340ms" }}
       >
         <Cpu aria-hidden="true" className="size-3 text-accent" />
-        <span className="text-[10px] font-medium text-foreground-secondary">{t("landing.floatingOnDevice")}</span>
-        <span aria-hidden="true" className="size-1.5 animate-pulse rounded-full bg-accent motion-reduce:animate-none" />
+        <span className="text-[10px] font-medium text-foreground-secondary">
+          {t("landing.floatingOnDevice")}
+        </span>
+        <span
+          aria-hidden="true"
+          className="size-1.5 animate-pulse rounded-full bg-accent motion-reduce:animate-none"
+        />
       </div>
     </div>
   );

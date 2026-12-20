@@ -58,14 +58,21 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
                 <img src={concept.src} alt="" width={64} height={64} className="size-16" />
                 {concept.selected ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-accent">
-                    <Check aria-hidden="true" className="size-3" />
-                    A
+                    <Check aria-hidden="true" className="size-3" />A
                   </span>
                 ) : null}
               </div>
-              <h3 className="font-display text-sm font-semibold text-foreground">{tb(concept.key)}</h3>
+              <h3 className="font-display text-sm font-semibold text-foreground">
+                {tb(concept.key)}
+              </h3>
               <p className="text-xs leading-relaxed text-foreground-muted">
-                {tb(concept.key === "conceptA" ? "conceptADesc" : concept.key === "conceptB" ? "conceptBDesc" : "conceptCDesc")}
+                {tb(
+                  concept.key === "conceptA"
+                    ? "conceptADesc"
+                    : concept.key === "conceptB"
+                      ? "conceptBDesc"
+                      : "conceptCDesc",
+                )}
               </p>
             </GlassCard>
           ))}
@@ -79,7 +86,9 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
         </h2>
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[#070d0b] p-8">
-            <p className="mb-6 font-mono text-[10px] uppercase tracking-wider text-[#849d91]">Dark</p>
+            <p className="mb-6 font-mono text-[10px] uppercase tracking-wider text-[#849d91]">
+              Dark
+            </p>
             <div className="grid grid-cols-2 items-center justify-items-center gap-8">
               <LogoMark size="xl" tone="dark" />
               <Logo variant="horizontal" size="lg" tone="dark" />
@@ -93,7 +102,9 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
             </div>
           </div>
           <div className="rounded-2xl border border-black/10 bg-[#f2f7f4] p-8">
-            <p className="mb-6 font-mono text-[10px] uppercase tracking-wider text-[#526e62]">Light</p>
+            <p className="mb-6 font-mono text-[10px] uppercase tracking-wider text-[#526e62]">
+              Light
+            </p>
             <div className="grid grid-cols-2 items-center justify-items-center gap-8">
               <LogoMark size="xl" tone="light" />
               <Logo variant="horizontal" size="lg" tone="light" />
@@ -123,7 +134,13 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
           {[16, 24, 32, 48].map((size) => (
             <div key={size} className="flex flex-col items-center gap-2">
               <span className="flex size-20 items-center justify-center rounded-xl bg-[#070d0b]">
-                <img src="/brand/nadhif-mark.svg" alt="" width={size} height={size} style={{ width: size, height: size }} />
+                <img
+                  src="/brand/nadhif-mark.svg"
+                  alt=""
+                  width={size}
+                  height={size}
+                  style={{ width: size, height: size }}
+                />
               </span>
               <span className="font-mono text-[10px] text-foreground-muted">{size}px</span>
             </div>
@@ -131,7 +148,13 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
           {[16, 24, 32, 48].map((size) => (
             <div key={`light-${size}`} className="flex flex-col items-center gap-2">
               <span className="flex size-20 items-center justify-center rounded-xl bg-[#f2f7f4]">
-                <img src="/brand/nadhif-mark-light.svg" alt="" width={size} height={size} style={{ width: size, height: size }} />
+                <img
+                  src="/brand/nadhif-mark-light.svg"
+                  alt=""
+                  width={size}
+                  height={size}
+                  style={{ width: size, height: size }}
+                />
               </span>
               <span className="font-mono text-[10px] text-foreground-muted">{size}px</span>
             </div>
@@ -157,7 +180,10 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
 
       {/* Exports */}
       <section aria-labelledby="exports" className="space-y-4">
-        <h2 id="exports" className="flex items-center gap-2 font-display text-xl font-bold text-foreground">
+        <h2
+          id="exports"
+          className="flex items-center gap-2 font-display text-xl font-bold text-foreground"
+        >
           <Download aria-hidden="true" className="size-4 text-accent" />
           {tb("downloadsTitle")}
         </h2>

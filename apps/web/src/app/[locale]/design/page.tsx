@@ -56,7 +56,10 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
         <h2 id="severity" className="font-display text-xl font-bold text-foreground">
           {t("designPage.severityTitle")}
         </h2>
-        <div className="h-3 w-full rounded-full" style={{ backgroundImage: "var(--severity-gradient)" }} />
+        <div
+          className="h-3 w-full rounded-full"
+          style={{ backgroundImage: "var(--severity-gradient)" }}
+        />
         <div className="grid grid-cols-5 gap-2">
           {[1, 2, 3, 4, 5].map((level) => (
             <div key={level} className="rounded-lg bg-[var(--glass-1-bg)] p-3 text-center">
@@ -98,7 +101,9 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
         </h2>
         <GlassCard elevation={1} className="space-y-5 p-6">
           <div>
-            <p className="text-[10px] font-mono text-foreground-muted">Bricolage Grotesque · display</p>
+            <p className="text-[10px] font-mono text-foreground-muted">
+              Bricolage Grotesque · display
+            </p>
             <p className="font-display text-3xl font-bold tracking-tight text-foreground">
               {t("landing.heroTitle")}
             </p>
@@ -111,8 +116,12 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
           </div>
           <div className="flex flex-wrap items-end gap-6">
             <div>
-              <p className="text-[10px] font-mono text-foreground-muted">JetBrains Mono · tabular</p>
-              <p className="font-mono text-lg tabular-nums text-foreground">36.7538°N, 3.0588°E · 92/100</p>
+              <p className="text-[10px] font-mono text-foreground-muted">
+                JetBrains Mono · tabular
+              </p>
+              <p className="font-mono text-lg tabular-nums text-foreground">
+                36.7538°N, 3.0588°E · 92/100
+              </p>
             </div>
             <div>
               <p className="text-[10px] font-mono text-foreground-muted">IBM Plex Sans Arabic</p>

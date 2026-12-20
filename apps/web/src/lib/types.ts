@@ -3,12 +3,7 @@ export type SeverityLevel = 1 | 2 | 3 | 4 | 5;
 export type SiteStatus = "reported" | "verified" | "claimed" | "cleaned";
 
 export type WasteCategory =
-  | "plastic"
-  | "construction"
-  | "household"
-  | "metal"
-  | "organic"
-  | "mixed";
+  "plastic" | "construction" | "household" | "metal" | "organic" | "mixed";
 
 export interface DetectionBox {
   id: string;

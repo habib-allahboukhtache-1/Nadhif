@@ -29,7 +29,9 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-balance text-foreground sm:text-5xl xl:text-[3.6rem]">
             {t("landing.heroTitle")}
           </h1>
-          <p className="max-w-lg text-base leading-relaxed text-foreground-muted">{t("landing.heroSubtitle")}</p>
+          <p className="max-w-lg text-base leading-relaxed text-foreground-muted">
+            {t("landing.heroSubtitle")}
+          </p>
           <div className="flex flex-wrap items-center gap-3">
             <MagneticCta>
               <Button asChild size="lg">
@@ -54,7 +56,10 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
       {/* How it works */}
       <section aria-labelledby="how-title" className="space-y-8">
         <div className="max-w-xl space-y-3">
-          <h2 id="how-title" className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          <h2
+            id="how-title"
+            className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+          >
             {t("landing.howTitle")}
           </h2>
         </div>
@@ -87,10 +92,15 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
       <section aria-labelledby="featured-title" className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-2">
-            <h2 id="featured-title" className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2
+              id="featured-title"
+              className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+            >
               {t("landing.featuredTitle")}
             </h2>
-            <p className="max-w-xl text-sm text-foreground-muted">{t("landing.featuredSubtitle")}</p>
+            <p className="max-w-xl text-sm text-foreground-muted">
+              {t("landing.featuredSubtitle")}
+            </p>
           </div>
           <Button asChild variant="ghost" size="sm">
             <Link href="/map">
@@ -108,16 +118,24 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
 
       {/* Zero-cost strip */}
       <section aria-labelledby="cost-title">
-        <SpotlightCard elevation={2} className="flex flex-col gap-6 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+        <SpotlightCard
+          elevation={2}
+          className="flex flex-col gap-6 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9"
+        >
           <div className="max-w-xl space-y-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-semibold text-accent">
               <Leaf aria-hidden="true" className="size-3" />
               $0
             </span>
-            <h2 id="cost-title" className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+            <h2
+              id="cost-title"
+              className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+            >
               {t("landing.zeroCostTitle")}
             </h2>
-            <p className="text-sm leading-relaxed text-foreground-muted">{t("landing.zeroCostBody")}</p>
+            <p className="text-sm leading-relaxed text-foreground-muted">
+              {t("landing.zeroCostBody")}
+            </p>
           </div>
           <div className="flex shrink-0 items-center gap-3 text-foreground-muted">
             <Cpu aria-hidden="true" className="size-8 text-accent" />

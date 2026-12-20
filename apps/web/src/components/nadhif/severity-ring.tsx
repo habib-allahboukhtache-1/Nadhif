@@ -72,7 +72,9 @@ export function SeverityRing({
       </svg>
       {showValue ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-0.5">
-          <span className="font-mono text-xl font-semibold tabular-nums text-foreground">{clamped}</span>
+          <span className="font-mono text-xl font-semibold tabular-nums text-foreground">
+            {clamped}
+          </span>
           {label ? (
             <span className="max-w-[80%] text-center text-[10px] font-medium leading-tight text-foreground-muted">
               {label}
