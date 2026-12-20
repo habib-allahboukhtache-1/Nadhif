@@ -5,11 +5,16 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // The Next.js server is a single process; a handful of workers keeps
+  // navigation reliable on constrained machines and in CI.
+  workers: process.env.CI ? 1 : 2,
   reporter: "list",
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
   use: {
     baseURL: "http://127.0.0.1:3000",
     trace: "on-first-retry",
+    navigationTimeout: 45_000,
   },
   projects: [
     {
