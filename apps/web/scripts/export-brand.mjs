@@ -6,7 +6,6 @@ const brandDir = path.resolve(process.cwd(), "public/brand");
 await mkdir(brandDir, { recursive: true });
 
 const faviconSvg = await readFile(path.join(brandDir, "favicon.svg"));
-const ogSvg = await readFile(path.join(brandDir, "og-image.svg"));
 const markSvg = await readFile(path.join(brandDir, "nadhif-mark.svg"));
 
 const iconSizes = [
@@ -38,10 +37,7 @@ await sharp({
   .png()
   .toFile(path.join(brandDir, "icon-maskable-512.png"));
 
-// OG image (1200x630)
-await sharp(ogSvg, { density: 144 })
-  .resize(1200, 630)
-  .png()
-  .toFile(path.join(brandDir, "og-image.png"));
+// OG image (1200x630) is rendered from HTML with the real brand fonts by
+// scripts/export-og.mjs so the exported PNG never falls back to system fonts.
 
 console.log("Exported Nadhif brand PNG assets to public/brand/");
