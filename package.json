@@ -1,0 +1,29 @@
+{
+  "name": "nadhif",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Nadhif (نظيف) — Spot it. Pin it. Clear it. Citizen waste reporting with in-browser CV.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/habib-allahboukhtache-1/Nadhif.git"
+  },
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @nadhif/web dev",
+    "build": "pnpm --filter @nadhif/web build",
+    "start": "pnpm --filter @nadhif/web start",
+    "lint": "pnpm --filter @nadhif/web lint",
+    "typecheck": "pnpm --filter @nadhif/web typecheck",
+    "test": "pnpm --filter @nadhif/web test",
+    "test:e2e": "pnpm --filter @nadhif/web test:e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3"
+  }
+}
