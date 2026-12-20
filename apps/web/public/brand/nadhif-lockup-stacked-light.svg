@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" width="220" height="180" fill="none" role="img" aria-label="Nadhif stacked lockup light">
+  <defs>
+    <linearGradient id="lsl-bowl" x1="12" y1="18" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="60%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#065F46" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(70 12) scale(1.25)">
+    <path
+      d="M11 22A4 4 0 0 1 19 22A13 13 0 0 0 45 22A4 4 0 0 1 53 22C53 36.8 43.8 45.2 33.8 50.8Q32 51.8 30.2 50.8C20.2 45.2 11 36.8 11 22Z"
+      fill="url(#lsl-bowl)"
+    />
+    <circle cx="32" cy="18" r="6.5" fill="#10B981" />
+  </g>
+  <text
+    x="110"
+    y="128"
+    text-anchor="middle"
+    fill="#0B1A14"
+    font-family="'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif"
+    font-size="36"
+    font-weight="700"
+    letter-spacing="-0.03em"
+  >Nadhif</text>
+  <text
+    x="110"
+    y="156"
+    text-anchor="middle"
+    fill="#3C5449"
+    font-family="'Plus Jakarta Sans', system-ui, sans-serif"
+    font-size="13"
+    font-weight="500"
+    letter-spacing="0.04em"
+  >Spot it. Pin it. Clear it.</text>
+</svg>
