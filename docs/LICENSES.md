@@ -8,13 +8,15 @@ All assets, fonts, libraries, and future models/services used in Nadhif must be 
 | Nadhif Logo & Lockups (`apps/web/public/brand/*`) | Nadhif project contributors | MIT (same as repo) | Hand-coded geometric SVG, PNG exports generated via `sharp`. |
 | Mock photo illustrations (Phase 1 SVG scenes) | Nadhif project contributors | MIT (same as repo) | Generated geometric vector illustrations for demo sites (clearly labeled as demo data). |
 
-## Fonts (Self-Hosted via `next/font/google`)
+## Fonts (Self-Hosted, committed in `apps/web/src/fonts`)
 | Font | Designer / Foundry | License | Verification |
 | --- | --- | --- | --- |
 | Bricolage Grotesque | Mathieu Triay | SIL Open Font License 1.1 | Google Fonts official license metadata |
 | Plus Jakarta Sans | Tokotype | SIL Open Font License 1.1 | Google Fonts official license metadata |
 | JetBrains Mono | JetBrains | SIL Open Font License 1.1 | Google Fonts official license metadata |
 | IBM Plex Sans Arabic | IBM | SIL Open Font License 1.1 | Google Fonts official license metadata |
+
+> The woff2 files were obtained from the official Fontsource npm packages (which redistribute the Google Fonts files) and are committed with their OFL license. No font is fetched at build time.
 
 ## Core Runtime Dependencies
 | Package | License | Purpose |

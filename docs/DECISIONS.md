@@ -48,5 +48,17 @@ Short, judge-ready log of important choices, alternatives considered, and why.
 - **Why:** Respects hackathon integrity rules and makes it crystal clear to judges what is mocked in Phase 1 vs. wired to Supabase and ONNX in later phases.
 
 ## D012 — Zero-Cost Icon & OG Asset Generation
-- **Decision:** Hand-code brand SVGs and render PNG favicons, app icons, and the OG image using `sharp` directly from those SVGs (no paid design tools, no external stock imagery).
-- **Why:** Reproducible, license-clean, pixel-sharp exports directly inside the repository.
+- **Decision:** Hand-code brand SVGs and render PNG favicons, app icons, and the OG image with local tooling (`sharp` for icons, Playwright + embedded fonts for the OG image) instead of paid design tools.
+- **Why:** Reproducible, license-clean, pixel-sharp exports directly inside the repository, with no network dependency.
+
+## D013 — Self-Hosted Fonts (next/font/local)
+- **Decision:** Commit the OFL woff2 files under `apps/web/src/fonts` and load them with `next/font/local` instead of `next/font/google`.
+- **Why:** The first production build failed when `fonts.googleapis.com` timed out. Self-hosting makes builds deterministic offline, keeps CI green, and is still zero cost (SIL OFL 1.1 allows redistribution).
+
+## D014 — Route Prefetch Off + Scoped Motion Runtime
+- **Decision:** Set `prefetch={false}` on navigation and card links, lazy-load the command palette, and mount the Motion `LazyMotion` provider only on pages that animate `m` components.
+- **Why:** Measured Lighthouse mobile performance went from **57 → 83** and TBT from **1180ms → 300ms**. Next.js prefetches every static route by default, which pulled all page chunks into the landing page. Motion is a design feature, not a need on every route.
+
+## D015 — Honest Lighthouse Reporting
+- **Decision:** Report the real mobile Lighthouse scores (Performance 83, Accessibility 100, Best Practices 100, SEO 100) rather than claiming the ≥90 performance target was met.
+- **Why:** The remaining bottleneck is LCP/hydration under simulated slow 4G with 4× CPU throttling. `font-display: optional` was tested and produced no measurable gain, so it was reverted in favor of brand fidelity. The hackathon rules forbid inventing metrics.

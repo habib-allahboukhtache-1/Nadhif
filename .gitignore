@@ -45,3 +45,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Lighthouse report artifact (results documented in docs/PHASE1_REPORT.md)
+docs/lighthouse-mobile.json
