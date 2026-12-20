@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+.next/
+out/
+
+# Build & typecheck
+dist/
+*.tsbuildinfo
+
+# Testing & coverage
+coverage/
+apps/web/playwright-report/
+apps/web/test-results/
+playwright-report/
+test-results/
+
+# Env files (never commit secrets)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python / ML (Phase 3)
+__pycache__/
+*.py[cod]
+.venv/
+ml/runs/
+ml/data/
+ml/weights/*.pt
+ml/weights/*.onnx
+
+# Supabase local (Phase 2)
+supabase/.temp/
+supabase/.branches/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
