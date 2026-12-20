@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Nadhif Concept C: Negative-Space Spark">
+  <defs>
+    <mask id="nc-cut">
+      <rect width="64" height="64" fill="white" />
+      <path d="M32 17C33.4 23.6 35.4 25.6 42 27C35.4 28.4 33.4 30.4 32 37C30.6 30.4 28.6 28.4 22 27C28.6 25.6 30.6 23.6 32 17Z" fill="black" />
+    </mask>
+  </defs>
+  <path
+    d="M32 7C20.4 7 11 16.2 11 27.6C11 41.2 26.2 53.5 30.8 56.9a2 2 0 0 0 2.4 0C37.8 53.5 53 41.2 53 27.6C53 16.2 43.6 7 32 7Z"
+    fill="#34E59D"
+    mask="url(#nc-cut)"
+  />
+</svg>
