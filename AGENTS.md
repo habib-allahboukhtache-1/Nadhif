@@ -4,12 +4,16 @@
 **Tagline:** _Spot it. Pin it. Clear it._
 **Package / repo name:** `nadhif` (GitHub: `habib-allahboukhtache-1/Nadhif`). Do not rename the project.
 
-## Hackathon Context
+## Project Context
 
-- **Event:** Arbiter Hacks V1 — Theme Track: **Rethinking Waste**
-- **Judging weights:** Impact on the waste problem (35%), Technical execution (25%), Feasibility (20%), Demo & writeup clarity (20%).
-- **Core rule:** The waste theme must be central, not bolted on. A finished simple product beats an ambitious half-built one.
-- **Required submission:** Public GitHub repo, 2–3 minute demo video, written description, and a paragraph on the waste problem and how success is measured.
+Nadhif started at **Arbiter Hacks V1** (Theme Track: _Rethinking Waste_) and now continues as a **portfolio and case-study project**. There is no deadline and no judging rubric anymore. Priorities, in order:
+
+1. **Honesty** — report only measured numbers, state clearly what was not run, never cherry-pick.
+2. **Reproducibility** — pinned versions, fixed seeds, committed configs, scripts that run from scratch.
+3. **Quality** — readable code, tests that prove claims, accessible and polished UI.
+4. **Speed** — only after the three above.
+
+Recruiters and engineers review this repository, so unverifiable or inflated claims are worse than modest real ones. The original hackathon submission requirements (demo video, written description, waste-problem paragraph) are kept in `docs/` for historical context only.
 
 ## What Nadhif Does
 
@@ -28,7 +32,7 @@ Citizens photograph illegal dumping sites. An in-browser computer-vision model (
 - **Frontend:** Next.js 16 (App Router, `src/proxy.ts`), TypeScript strict, Tailwind CSS v4 (`@theme` CSS-first), Radix UI primitives, Motion (`motion/react`), `next-intl` v4 (`en`, `fr`, `ar` with full RTL), `lucide-react`, `pnpm`.
 - **Map (Phase 4):** MapLibre GL JS + OpenFreeMap keyless vector tiles (MIT; requires OpenMapTiles & OSM attribution).
 - **Backend (Phase 2, current):** Supabase (Postgres 17 + PostGIS, Auth, Storage, Realtime, RLS). Local stack via Docker; free-tier hosted project for deployment. Clients never write tables directly: all mutations go through RPCs.
-- **ML (Phase 3):** Trained on free Kaggle/Colab GPU, exported to ONNX, executed in-browser via ONNX Runtime Web (WASM + WebGPU when available).
+- **ML (Phase 3, current):** YOLOX-Nano (Apache-2.0) fine-tuned on free Kaggle/Colab GPU, exported to ONNX, executed in-browser via ONNX Runtime Web (WebGPU + WASM fallback) inside a Web Worker. Training never runs locally; only small artifacts return.
 - **Hosting (Phase 7):** Vercel Hobby ($0, hard usage caps) or Cloudflare Pages.
 - **Quality:** GitHub Actions CI (lint, typecheck, test, build), Vitest + Testing Library, Playwright.
 
@@ -60,12 +64,12 @@ Citizens photograph illegal dumping sites. An in-browser computer-vision model (
 ## Roadmap
 
 - **P1 (done):** Foundation, design system, logo, app shell (mock data only)
-- **P2 (current):** Supabase schema, PostGIS, RLS, auth, storage, realtime, real data in the app
-- **P3:** Computer vision pipeline (train → ONNX → ONNX Runtime Web)
+- **P2 (done):** Supabase schema, PostGIS, RLS, auth, storage, realtime, real data in the app
+- **P3 (current):** Computer vision pipeline (train → ONNX → ONNX Runtime Web), severity v1 parity
 - **P4:** Core flows (camera report, detection overlay, live MapLibre map)
 - **P5:** Verification & intelligence (before/after verify, hotspots, volunteer claims, impact dashboard)
 - **P6:** Hardening (i18n proofread, PWA/offline queue, a11y, security, perf, tests)
-- **P7:** Deploy & hackathon submission pack
+- **P7:** Deploy & portfolio case study
 
 ## Conventions
 
@@ -78,12 +82,12 @@ Citizens photograph illegal dumping sites. An in-browser computer-vision model (
 - **SQL style:** One migration per concern, idempotent where practical, commented.
 - **i18n:** Add every UI string to `apps/web/messages/{en,fr,ar}.json`. Document new/updated `fr` and `ar` strings in `docs/I18N_REVIEW.md` for human proofreading.
 
-## Phase 2 Definition of Done
+## Phase 3 Definition of Done
 
-- `supabase db reset` applies every migration and the seed file cleanly
-- pgTAP security/business tests pass (`pnpm db:test`)
-- Lint, typecheck, unit tests, production build pass
-- Real report submission from the app appears on the detail page, in the site list and in a second tab via Realtime
-- `impact_stats` shows real figures or honest empty states
-- No secret is committed (`.env.local` ignored; only publishable keys in the app)
-- `docs/PHASE2_REPORT.md`, `DATA_MODEL.md`, `API.md`, `SECURITY.md` complete
+- The Kaggle/Colab notebook trains from scratch with a few clicks (documented, ready to run)
+- The final ONNX model (with manifest + sha256) loads in the browser and gives editable detections
+- Severity TypeScript/SQL parity tests pass on shared fixtures
+- The model card contains only measured numbers, each labeled with the dataset it came from
+- Lint, typecheck, unit tests, DB tests and build pass
+- No secret is committed
+- `docs/PHASE3_REPORT.md`, `MODEL_CARD.md`, `DATA.md`, `ML_PIPELINE.md`, `BROWSER_INFERENCE.md`, `SEVERITY.md`, `EVALUATION.md` complete

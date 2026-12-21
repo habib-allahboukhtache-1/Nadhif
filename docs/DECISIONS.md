@@ -128,3 +128,58 @@ Short, judge-ready log of important choices, alternatives considered, and why.
 
 - **Decision:** `/sites/[id]` is a dynamic shell with client data fetching; an unknown id renders the localized "Site not found" state with HTTP 200.
 - **Why:** Returning a real 404 would require a second server-side query and making the page fully dynamic per request. Documented as a Phase 2 tradeoff; revisit with server-side preflight in Phase 4.
+
+## D026 — Detector: YOLOX-Nano (Apache-2.0), not Ultralytics YOLO (AGPL-3.0)
+
+Comparison (accuracy numbers are **published by the authors**, not re-measured here):
+
+| Candidate              | License        | Params | Published COCO mAP | ONNX                   | Browser feasibility            |
+| ---------------------- | -------------- | -----: | -----------------: | ---------------------- | ------------------------------ |
+| **YOLOX-Nano**         | **Apache-2.0** | 0.91 M |          25.8 @416 | Official export script | Excellent (small, fixed shape) |
+| YOLO11n                | AGPL-3.0       |  2.6 M |               39.5 | Best tooling           | Excellent, but copyleft        |
+| NanoDet-Plus-m         | Apache-2.0     |  1.2 M |               27.0 | Supported              | Good, less maintained          |
+| SSDLite320-MobileNetV3 | BSD-3-Clause   |  3.4 M |                ~22 | Trivial                | Good, weak on small objects    |
+| RT-DETR-R18            | Apache-2.0     |  ~20 M |                42+ | Possible               | Too large for the 15 MB target |
+
+- **Decision:** YOLOX-Nano as the primary detector.
+- **Why:** permissive license, tiny footprint, official ONNX path, anchor-free output that is simple to decode in JS. The higher-accuracy YOLO option is AGPL-3.0: strong copyleft with a network-use clause. What that means for a public repo and for exported weights is **genuinely debated**; Habib should double-check with a lawyer before shipping YOLO-based weights. I do not state a legal conclusion.
+
+## D027 — Detection only (no instance segmentation)
+
+- **Decision:** train a detector, not a segmentation model. Waste coverage = **union of box areas** (grid approximation), documented in `docs/SEVERITY.md`.
+- **Why:** YOLOX-Nano is a detector; segmentation masks would multiply browser compute and model size for a severity score that is already heuristic. TACO masks stay unused. Revisit if masks become cheap enough in Phase 5.
+
+## D028 — Taxonomy: 9 Nadhif classes, 6 trainable
+
+- **Decision:** map all 60 TACO categories into 9 Nadhif classes; only classes with enough annotations are model outputs (`plastic`, `metal`, `cardboard`, `glass`, `cigarette`, `mixed`). `textile`, `organic`, `e_waste` are merged into `mixed`.
+- **Why:** real counts from the official annotations: plastic 2,252, cigarette 667, mixed 563, metal 551, cardboard 497, glass 254, vs 7–8 for textile/organic and 2 for e-waste. Training classes with <20 examples produces misleading per-class metrics.
+
+## D029 — NMS in JavaScript, not inside the ONNX graph
+
+- **Decision:** the exported graph returns raw YOLOX predictions; decode and class-aware NMS run in the worker.
+- **Why:** boxes stay editable (human-in-the-loop), thresholds stay tunable without re-exporting, and raw outputs can be compared for PyTorch↔ONNX parity.
+
+## D030 — Single-threaded WASM and same-origin ORT assets
+
+- **Decision:** `ort.env.wasm.numThreads = 1`; ORT `.wasm` files are copied from `node_modules` into `public/ort` by a script (gitignored).
+- **Why:** multi-threaded WASM needs `crossOriginIsolated` (COOP/COEP), which can break third-party embeds; single-thread keeps deployment simple. Same-origin wasm avoids CDN and version-mismatch risks (the ORT docs require the JS glue and wasm to come from the same build).
+
+## D031 — Cache API + sha256 model manifest
+
+- **Decision:** `public/models/manifest.json` versions each ONNX file with its sha256, and the worker verifies + caches it in the Cache API.
+- **Why:** no re-download on every visit (essential on unreliable connections), integrity against corrupted downloads, and a simple way to invalidate when a new model is published.
+
+## D032 — Severity v1.1 with three-way parity and a precision policy
+
+- **Decision:** finalize severity as `severity-v1.1` (union grid coverage + max confidence), with 6-decimal intermediate rounding and 2-decimal half-away final rounding.
+- **Why:** the first shared fixture landed exactly on a half-cent boundary and float64 (TS) disagreed with numeric (SQL). The policy makes all three implementations deterministic and testable. Old reports keep their stored version and score.
+
+## D033 — Local test set is never used for tuning
+
+- **Decision:** Habib's 50–150 annotated photos are used once, after freezing, for the final external evaluation.
+- **Why:** it is the only data from the real deployment domain; tuning on it would make the external metric meaningless.
+
+## D034 — Editable detections and a manual fallback
+
+- **Decision:** model output is a suggestion that can be removed, reclassified or extended by drawing boxes; if the model fails to load the user still submits manually. Edits set `reports.user_edited`.
+- **Why:** a detector this small will be wrong sometimes, and a broken model download must never block a citizen report. The server still recomputes severity.
