@@ -1,0 +1,1 @@
+timestamp,run,phase,config,git_commit,input_size,epochs,map50,map50_95,per_class_ap50,model_size_mb,inference_ms,wall_time_min,notes
