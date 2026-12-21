@@ -14,9 +14,13 @@
     "screenshots": "node scripts/capture-screenshots.mjs",
     "brand:og": "node scripts/export-og.mjs",
     "i18n:review": "node scripts/generate-i18n-review.mjs",
+    "seed:demo": "node scripts/seed-demo.mjs",
     "brand:export": "node scripts/export-brand.mjs"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
+    "@tanstack/react-query": "^5.108.9",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
