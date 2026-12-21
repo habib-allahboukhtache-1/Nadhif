@@ -208,6 +208,7 @@ export type Database = {
           severity_formula_version: string;
           severity_score: number | null;
           site_id: string;
+          user_edited: boolean;
           user_id: string | null;
         };
         ComputedFields: never;
@@ -230,6 +231,7 @@ export type Database = {
           severity_formula_version?: string;
           severity_score?: number | null;
           site_id: string;
+          user_edited?: boolean;
           user_id?: string | null;
         };
         Update: {
@@ -251,6 +253,7 @@ export type Database = {
           severity_formula_version?: string;
           severity_score?: number | null;
           site_id?: string;
+          user_edited?: boolean;
           user_id?: string | null;
         };
         Relationships: [
@@ -548,10 +551,12 @@ export type Database = {
           p_detections: Json;
           p_lat: number;
           p_lng: number;
+          p_model_version?: string;
           p_note?: string;
           p_photo_height: number;
           p_photo_path: string;
           p_photo_width: number;
+          p_user_edited?: boolean;
         };
         Returns: Json;
       };
