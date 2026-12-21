@@ -49,7 +49,26 @@ const SHOTS = [...LANDING_MATRIX, ...KEY_PAGES];
 await mkdir(OUTPUT_DIR, { recursive: true });
 const browser = await chromium.launch();
 
+// Resolve a real seeded site id from the running app instead of hardcoding one.
+let siteDetailRoute = "/en/map";
+{
+  const context = await browser.newContext({
+    viewport: VIEWPORTS.desktop,
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  await page.goto(`${BASE_URL}/en/map`, { waitUntil: "networkidle", timeout: 60_000 });
+  const href = await page
+    .locator('a[href*="/sites/"]')
+    .first()
+    .getAttribute("href", { timeout: 15_000 })
+    .catch(() => null);
+  if (href) siteDetailRoute = href;
+  await context.close();
+}
+
 for (const shot of SHOTS) {
+  const route = shot.name.startsWith("site-detail") ? siteDetailRoute : shot.route;
   const context = await browser.newContext({
     viewport: shot.viewport,
     colorScheme: shot.theme,
@@ -60,7 +79,7 @@ for (const shot of SHOTS) {
     window.localStorage.setItem("theme", theme);
   }, shot.theme);
   const page = await context.newPage();
-  await page.goto(`${BASE_URL}${shot.route}`, { waitUntil: "networkidle", timeout: 60_000 });
+  await page.goto(`${BASE_URL}${route}`, { waitUntil: "networkidle", timeout: 60_000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(350);
   const file = path.join(OUTPUT_DIR, `${shot.name}.png`);

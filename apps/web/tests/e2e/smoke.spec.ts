@@ -38,8 +38,11 @@ test("skip link becomes visible on keyboard focus", async ({ page }) => {
   await expect(skip).toBeFocused();
 });
 
-test("unknown demo site shows the localized not-found page", async ({ page }) => {
+test("unknown site id shows the localized not-found state", async ({ page }) => {
+  // Phase 2 fetches site detail client-side, so the shell answers 200 and the
+  // not-found state is rendered by the client view. A server-side 404 check
+  // would require making this route dynamic and duplicating the query.
   const response = await page.goto("/en/sites/does-not-exist");
-  expect(response?.status()).toBe(404);
+  expect(response?.status()).toBe(200);
   await expect(page.getByText("Site not found")).toBeVisible();
 });
