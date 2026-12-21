@@ -1,0 +1,11 @@
+-- Nadhif seed file.
+--
+-- Reference data (waste classes, app_config defaults) lives in migration
+-- 20261221000400_reference_data.sql so it also applies on `supabase db push`.
+--
+-- Demo sites are intentionally NOT inserted here: `supabase db reset` must
+-- never create fake content automatically. Use the explicit demo seeder:
+--
+--   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... pnpm seed:demo
+--
+-- (see scripts/seed-demo.mjs and docs/DATA_MODEL.md).
