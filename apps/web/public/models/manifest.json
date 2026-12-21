@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "models": [],
+  "note": "No trained model is published yet. Run ml/notebooks/nadhif_train.ipynb on Kaggle/Colab, copy the ONNX file into apps/web/public/models/, then run: pnpm --filter @nadhif/web model:manifest"
+}
