@@ -1,0 +1,259 @@
+{
+  "description": "Shared severity-v1.1 parity fixtures. Consumed by the TypeScript unit test and converted into the pgTAP test by scripts/gen-severity-sql.mjs. Expected values are produced by an independent Python reference implementation (scripts/severity_reference.py), never by the two implementations under test.",
+  "formula_version": "severity-v1.1",
+  "config": {
+    "grid": 64,
+    "coverageTarget": 0.35,
+    "weights": {
+      "coverage": 0.7,
+      "confidence": 0.3
+    },
+    "hazardMultiplier": 1.25,
+    "thresholds": [20, 40, 60, 80]
+  },
+  "classes": {
+    "plastic": false,
+    "construction": false,
+    "glass": false,
+    "mixed": false,
+    "cigarette": false,
+    "tires": true,
+    "e_waste": true
+  },
+  "vectors": [
+    {
+      "name": "empty detections",
+      "detections": [],
+      "expected": {
+        "score": 0.0,
+        "level": 1,
+        "coverage": 0.0
+      }
+    },
+    {
+      "name": "single small plastic box",
+      "detections": [
+        {
+          "class": "plastic",
+          "confidence": 0.9,
+          "bbox": [0.4, 0.4, 0.1, 0.1]
+        }
+      ],
+      "expected": {
+        "score": 28.58,
+        "level": 2,
+        "coverage": 0.00791
+      }
+    },
+    {
+      "name": "single large plastic box",
+      "detections": [
+        {
+          "class": "plastic",
+          "confidence": 0.8,
+          "bbox": [0.1, 0.1, 0.4, 0.3]
+        }
+      ],
+      "expected": {
+        "score": 44.31,
+        "level": 3,
+        "coverage": 0.101563
+      }
+    },
+    {
+      "name": "full frame detection saturates",
+      "detections": [
+        {
+          "class": "mixed",
+          "confidence": 1,
+          "bbox": [0, 0, 1, 1]
+        }
+      ],
+      "expected": {
+        "score": 100.0,
+        "level": 5,
+        "coverage": 1.0
+      }
+    },
+    {
+      "name": "overlapping boxes use the union not the sum",
+      "detections": [
+        {
+          "class": "plastic",
+          "confidence": 1,
+          "bbox": [0.1, 0.1, 0.3, 0.3]
+        },
+        {
+          "class": "plastic",
+          "confidence": 1,
+          "bbox": [0.2, 0.2, 0.3, 0.3]
+        }
+      ],
+      "expected": {
+        "score": 58.91,
+        "level": 3,
+        "coverage": 0.144531
+      }
+    },
+    {
+      "name": "hazardous box overlapping plastic wins the cell weight",
+      "detections": [
+        {
+          "class": "plastic",
+          "confidence": 1,
+          "bbox": [0.1, 0.1, 0.4, 0.4]
+        },
+        {
+          "class": "tires",
+          "confidence": 1,
+          "bbox": [0.2, 0.2, 0.2, 0.2]
+        }
+      ],
+      "expected": {
+        "score": 65.07,
+        "level": 4,
+        "coverage": 0.175354
+      }
+    },
+    {
+      "name": "cigarette tiny object",
+      "detections": [
+        {
+          "class": "cigarette",
+          "confidence": 0.9,
+          "bbox": [0.5, 0.5, 0.01, 0.02]
+        }
+      ],
+      "expected": {
+        "score": 27.04,
+        "level": 2,
+        "coverage": 0.00022
+      }
+    },
+    {
+      "name": "ten tiny scattered boxes",
+      "detections": [
+        {
+          "class": "cigarette",
+          "confidence": 0.8,
+          "bbox": [0.05, 0.05, 0.02, 0.02]
+        },
+        {
+          "class": "cigarette",
+          "confidence": 0.8,
+          "bbox": [0.15, 0.15, 0.02, 0.02]
+        },
+        {
+          "class": "cigarette",
+          "confidence": 0.8,
+          "bbox": [0.25, 0.25, 0.02, 0.02]
+        },
+        {
+          "class": "cigarette",
+          "confidence": 0.8,
+          "bbox": [0.35, 0.35, 0.02, 0.02]
+        },
+        {
+          "class": "cigarette",
+          "confidence": 0.8,
+          "bbox": [0.45, 0.45, 0.02, 0.02]
+        },
+        {
+          "class": "cigarette",
+          "confidence": 0.8,
+          "bbox": [0.55, 0.55, 0.02, 0.02]
+        },
+        {
+          "class": "cigarette",
+          "confidence": 0.8,
+          "bbox": [0.65, 0.65, 0.02, 0.02]
+        },
+        {
+          "class": "cigarette",
+          "confidence": 0.8,
+          "bbox": [0.75, 0.75, 0.02, 0.02]
+        },
+        {
+          "class": "cigarette",
+          "confidence": 0.8,
+          "bbox": [0.85, 0.85, 0.02, 0.02]
+        },
+        {
+          "class": "cigarette",
+          "confidence": 0.8,
+          "bbox": [0.95, 0.95, 0.02, 0.02]
+        }
+      ],
+      "expected": {
+        "score": 24.63,
+        "level": 2,
+        "coverage": 0.003125
+      }
+    },
+    {
+      "name": "boxes touching the far edge",
+      "detections": [
+        {
+          "class": "glass",
+          "confidence": 0.75,
+          "bbox": [0.96, 0.96, 0.04, 0.04]
+        }
+      ],
+      "expected": {
+        "score": 22.83,
+        "level": 2,
+        "coverage": 0.001648
+      }
+    },
+    {
+      "name": "low confidence large box",
+      "detections": [
+        {
+          "class": "construction",
+          "confidence": 0.1,
+          "bbox": [0.2, 0.2, 0.3, 0.3]
+        }
+      ],
+      "expected": {
+        "score": 4.76,
+        "level": 1,
+        "coverage": 0.008813
+      }
+    },
+    {
+      "name": "hazardous and non hazardous without overlap",
+      "detections": [
+        {
+          "class": "e_waste",
+          "confidence": 0.6,
+          "bbox": [0.05, 0.05, 0.08, 0.08]
+        },
+        {
+          "class": "plastic",
+          "confidence": 0.95,
+          "bbox": [0.5, 0.5, 0.2, 0.15]
+        }
+      ],
+      "expected": {
+        "score": 35.45,
+        "level": 2,
+        "coverage": 0.034729
+      }
+    },
+    {
+      "name": "half frame detection",
+      "detections": [
+        {
+          "class": "mixed",
+          "confidence": 1,
+          "bbox": [0, 0, 0.5, 1]
+        }
+      ],
+      "expected": {
+        "score": 100.0,
+        "level": 5,
+        "coverage": 0.5
+      }
+    }
+  ]
+}
