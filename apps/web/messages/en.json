@@ -387,5 +387,55 @@
     "codeSentBody": "Check your inbox (and spam) for the 6-digit code.",
     "upgradedTitle": "Account saved",
     "upgradedBody": "Your guest data is now linked to your email."
+  },
+  "detector": {
+    "title": "Detection suggestions",
+    "hint": "Automatic suggestions from the on-device model. They can be wrong: remove, correct or add boxes before submitting.",
+    "imageAlt": "Selected waste photo",
+    "drawHint": "Drag on the photo to add a missing box.",
+    "remove": "Remove box",
+    "classLabel": "Waste type",
+    "sourceModel": "Model",
+    "sourceManual": "Manual",
+    "sourceEdited": "Edited",
+    "noDetections": "No boxes yet. Draw on the photo to add one, or submit without detections.",
+    "retry": "Retry detection",
+    "continueManual": "Continue manually",
+    "unavailableTitle": "Automatic detection is unavailable",
+    "severityNote": "Server-computed preview from your boxes. The final score is recomputed on submit.",
+    "stages": {
+      "downloading": "Downloading model…",
+      "initializing": "Initializing runtime…",
+      "warming": "Warming up…",
+      "analyzing": "Analyzing photo…",
+      "ready": "Ready"
+    },
+    "errors": {
+      "MODEL_NOT_AVAILABLE": "No trained model is published in this build. Add boxes manually - everything else still works.",
+      "MANIFEST_MISSING": "The model manifest is missing. Add boxes manually.",
+      "MANIFEST_INVALID": "The model manifest is invalid. Add boxes manually.",
+      "MODEL_DOWNLOAD_FAILED": "The model could not be downloaded. Check your connection or continue manually.",
+      "MODEL_CHECKSUM_MISMATCH": "The downloaded model failed its integrity check and was discarded.",
+      "MODEL_TIMEOUT": "The model took too long to load. Continue manually or retry.",
+      "INFERENCE_TIMEOUT": "Detection took too long. Continue manually or retry.",
+      "WORKER_CRASHED": "The detector crashed. Continue manually or retry.",
+      "MODEL_INVALID": "The model file is not a valid detector.",
+      "CANVAS_UNAVAILABLE": "This browser cannot preprocess images in a worker.",
+      "MODEL_NOT_READY": "The detector is not ready yet.",
+      "INFERENCE_ERROR": "Detection failed. Continue manually or retry.",
+      "UNKNOWN": "Something went wrong during detection. Continue manually."
+    }
+  },
+  "debug": {
+    "title": "Detector debug (?debug=1)",
+    "status": "status",
+    "backend": "backend",
+    "loadTime": "load",
+    "inferenceTime": "inference",
+    "modelVersion": "model",
+    "errorCode": "error",
+    "noValue": "—",
+    "noModel": "not loaded",
+    "noTelemetry": "Diagnostics stay in this tab; nothing is sent anywhere."
   }
 }

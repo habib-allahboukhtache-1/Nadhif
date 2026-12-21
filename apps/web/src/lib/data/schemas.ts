@@ -25,6 +25,11 @@ export const submitReportInputSchema = z.object({
   detections: detectionsSchema,
   note: z.string().max(500).optional(),
   capturedAt: z.string().datetime().optional(),
+  modelVersion: z
+    .string()
+    .regex(/^[A-Za-z0-9._-]{1,40}$/)
+    .optional(),
+  userEdited: z.boolean().optional(),
 });
 
 export const submitReportResultSchema = z.object({
@@ -34,7 +39,7 @@ export const submitReportResultSchema = z.object({
     score: z.number(),
     level: z.number().int().min(1).max(5),
     formula_version: z.string(),
-    hazardous_present: z.boolean().optional(),
+    hazardous_present: z.boolean().nullish(),
   }),
   priority: z.object({ score: z.number() }).passthrough(),
 });

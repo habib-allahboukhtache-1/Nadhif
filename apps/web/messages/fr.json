@@ -387,5 +387,55 @@
     "codeSentBody": "Consultez votre boîte de réception (et les spams) pour le code à 6 chiffres.",
     "upgradedTitle": "Compte enregistré",
     "upgradedBody": "Les données de votre session invitée sont désormais liées à votre e-mail."
+  },
+  "detector": {
+    "title": "Suggestions de détection",
+    "hint": "Suggestions automatiques du modèle embarqué. Elles peuvent se tromper : supprimez, corrigez ou ajoutez des boîtes avant d'envoyer.",
+    "imageAlt": "Photo de déchets sélectionnée",
+    "drawHint": "Dessinez sur la photo pour ajouter une boîte manquante.",
+    "remove": "Supprimer la boîte",
+    "classLabel": "Type de déchet",
+    "sourceModel": "Modèle",
+    "sourceManual": "Manuel",
+    "sourceEdited": "Modifié",
+    "noDetections": "Aucune boîte. Dessinez sur la photo pour en ajouter, ou envoyez sans détection.",
+    "retry": "Relancer la détection",
+    "continueManual": "Continuer manuellement",
+    "unavailableTitle": "La détection automatique est indisponible",
+    "severityNote": "Aperçu calculé côté serveur à partir de vos boîtes. Le score final est recalculé à l'envoi.",
+    "stages": {
+      "downloading": "Téléchargement du modèle…",
+      "initializing": "Initialisation du moteur…",
+      "warming": "Préchauffage…",
+      "analyzing": "Analyse de la photo…",
+      "ready": "Prêt"
+    },
+    "errors": {
+      "MODEL_NOT_AVAILABLE": "Aucun modèle entraîné n'est publié dans cette version. Ajoutez des boîtes manuellement - le reste fonctionne.",
+      "MANIFEST_MISSING": "Le manifeste du modèle est absent. Ajoutez des boîtes manuellement.",
+      "MANIFEST_INVALID": "Le manifeste du modèle est invalide. Ajoutez des boîtes manuellement.",
+      "MODEL_DOWNLOAD_FAILED": "Le modèle n'a pas pu être téléchargé. Vérifiez la connexion ou continuez manuellement.",
+      "MODEL_CHECKSUM_MISMATCH": "Le modèle téléchargé a échoué au contrôle d'intégrité et a été supprimé.",
+      "MODEL_TIMEOUT": "Le chargement du modèle a expiré. Continuez manuellement ou réessayez.",
+      "INFERENCE_TIMEOUT": "La détection a expiré. Continuez manuellement ou réessayez.",
+      "WORKER_CRASHED": "Le détecteur a planté. Continuez manuellement ou réessayez.",
+      "MODEL_INVALID": "Le fichier du modèle n'est pas un détecteur valide.",
+      "CANVAS_UNAVAILABLE": "Ce navigateur ne peut pas prétraiter l'image dans un worker.",
+      "MODEL_NOT_READY": "Le détecteur n'est pas encore prêt.",
+      "INFERENCE_ERROR": "La détection a échoué. Continuez manuellement ou réessayez.",
+      "UNKNOWN": "Une erreur est survenue pendant la détection. Continuez manuellement."
+    }
+  },
+  "debug": {
+    "title": "Diagnostic du détecteur (?debug=1)",
+    "status": "statut",
+    "backend": "moteur",
+    "loadTime": "chargement",
+    "inferenceTime": "inférence",
+    "modelVersion": "modèle",
+    "errorCode": "erreur",
+    "noValue": "—",
+    "noModel": "non chargé",
+    "noTelemetry": "Les diagnostics restent dans cet onglet ; rien n'est envoyé."
   }
 }

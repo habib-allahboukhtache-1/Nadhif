@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DemoBanner } from "@/components/layout/demo-banner";
 import { PageHeader } from "@/components/layout/page-header";
@@ -19,7 +20,9 @@ export default async function NewReportPage({ params }: { params: Promise<{ loca
     <div className="space-y-8">
       <PageHeader title={t("title")} subtitle={t("subtitle")} badge={<DemoBanner />} />
       <MotionProvider>
-        <ReportWizard />
+        <Suspense fallback={null}>
+          <ReportWizard />
+        </Suspense>
       </MotionProvider>
     </div>
   );

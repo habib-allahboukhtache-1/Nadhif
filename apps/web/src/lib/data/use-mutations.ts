@@ -27,6 +27,8 @@ export function useSubmitReport() {
         p_detections: parsed.detections as never,
         p_note: parsed.note,
         p_captured_at: parsed.capturedAt,
+        p_model_version: parsed.modelVersion,
+        p_user_edited: parsed.userEdited,
       });
       if (error) throw new Error(error.message);
       const result = submitReportResultSchema.parse(data);

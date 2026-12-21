@@ -13,26 +13,34 @@ import {
   RotateCcw,
   ScanLine,
   ShieldAlert,
+  Sparkles,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import * as React from "react";
 import { Link } from "@/i18n/navigation";
+import { errorCodeFromMessage } from "@/lib/data/errors";
 import { useSubmitReport } from "@/lib/data/use-mutations";
 import { useSeverityPreview } from "@/lib/data/use-site-detail";
+import { localizedClassLabel, useWasteClasses } from "@/lib/data/use-waste-classes";
 import { compressImage, type CompressedImage } from "@/lib/images/compress-image";
-import { DEMO_SITES } from "@/lib/mock/sites";
+import { useDetector } from "@/lib/ml/use-detector";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { uploadPhoto } from "@/lib/supabase/upload";
 import { cn, formatCoords } from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
-import { SeverityBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Label, Textarea } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
-import { DetectionOverlay } from "./detection-overlay";
+import {
+  EditableDetections,
+  type ClassOption,
+  type EditableDetection,
+} from "./editable-detections";
+import { DetectorDebugPanel } from "./detector-debug-panel";
 import { SeverityRing } from "./severity-ring";
 
 type GeoState =
@@ -41,13 +49,13 @@ type GeoState =
 
 type Phase = "idle" | "compressing" | "uploading" | "saving";
 
-const MOCK_SITE = DEMO_SITES[3] ?? DEMO_SITES[0];
-const MOCK_DETECTIONS = MOCK_SITE?.detections ?? [];
-
 export function ReportWizard() {
   const t = useTranslations();
+  const locale = useLocale();
   const { status: authStatus, user, retry: retryAuth } = useAuth();
   const submitReport = useSubmitReport();
+  const detector = useDetector();
+  const { data: wasteClasses } = useWasteClasses();
 
   const [step, setStep] = React.useState<1 | 2 | 3>(1);
   const [file, setFile] = React.useState<File | null>(null);
@@ -60,39 +68,55 @@ export function ReportWizard() {
   const [progress, setProgress] = React.useState(0);
   const [submitError, setSubmitError] = React.useState<string | null>(null);
   const [result, setResult] = React.useState<{ siteId: string } | null>(null);
+  const [override, setOverride] = React.useState<EditableDetection[] | null>(null);
+  const [manualMode, setManualMode] = React.useState(false);
   const noteId = React.useId();
-
-  const mockDetections = MOCK_DETECTIONS;
-  const apiDetections = React.useMemo(
-    () =>
-      mockDetections.map((detection) => ({
-        class: detection.labelKey,
-        confidence: detection.confidence,
-        bbox: [
-          detection.x / 100,
-          detection.y / 100,
-          detection.width / 100,
-          detection.height / 100,
-        ] as [number, number, number, number],
-      })),
-    [mockDetections],
-  );
-  const severityPreview = useSeverityPreview(apiDetections);
-  const categoryLabels = React.useMemo(
-    () =>
-      Object.fromEntries(
-        ["plastic", "construction", "household", "metal", "organic", "mixed"].map((key) => [
-          key,
-          t(`categories.${key}`),
-        ]),
-      ),
-    [t],
-  );
 
   React.useEffect(() => {
     if (!previewUrl) return;
     return () => URL.revokeObjectURL(previewUrl);
   }, [previewUrl]);
+
+  const classOptions: ClassOption[] = React.useMemo(() => {
+    if (wasteClasses && wasteClasses.length > 0) {
+      return wasteClasses.map((wasteClass) => ({
+        slug: wasteClass.slug,
+        label: localizedClassLabel(wasteClass, locale, wasteClass.slug),
+      }));
+    }
+    return ["plastic", "metal", "cardboard", "glass", "cigarette", "mixed"].map((slug) => ({
+      slug,
+      label: slug,
+    }));
+  }, [wasteClasses, locale]);
+
+  // The model output is the default; any human edit replaces it.
+  const editable: EditableDetection[] = React.useMemo(
+    () =>
+      override ??
+      detector.detections.map((detection, index) => ({
+        id: `model-${index}`,
+        classSlug: detection.classSlug,
+        confidence: detection.confidence,
+        bbox: detection.bbox,
+        source: "model" as const,
+        edited: false,
+      })),
+    [override, detector.detections],
+  );
+
+  const apiDetections = React.useMemo(
+    () =>
+      editable.map((detection) => ({
+        class: detection.classSlug,
+        confidence: detection.confidence,
+        bbox: detection.bbox,
+      })),
+    [editable],
+  );
+
+  const severityPreview = useSeverityPreview(apiDetections);
+  const userEdited = override !== null;
 
   function onFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const nextFile = event.target.files?.[0] ?? null;
@@ -116,10 +140,7 @@ export function ReportWizard() {
           lng: position.coords.longitude,
           accuracy: Math.round(position.coords.accuracy),
         }),
-      (error) =>
-        setGeo({
-          status: error.code === error.PERMISSION_DENIED ? "denied" : "error",
-        }),
+      (error) => setGeo({ status: error.code === error.PERMISSION_DENIED ? "denied" : "error" }),
       { enableHighAccuracy: true, timeout: 12_000, maximumAge: 30_000 },
     );
   }
@@ -134,6 +155,7 @@ export function ReportWizard() {
         setCompressed(encoded);
         if (geo.status === "idle") locate();
         setStep(2);
+        if (!manualMode) void detector.run(encoded.blob);
       } catch {
         setPhotoError(t("report.errors.photo"));
       } finally {
@@ -142,6 +164,11 @@ export function ReportWizard() {
       return;
     }
     if (step === 2) setStep(3);
+  }
+
+  function continueManually() {
+    setManualMode(true);
+    setOverride((current) => current ?? []);
   }
 
   async function submit() {
@@ -183,6 +210,8 @@ export function ReportWizard() {
         photoHeight: compressed.height,
         detections: apiDetections,
         note: note.trim() || undefined,
+        modelVersion: detector.modelVersion ?? "mock-v0",
+        userEdited,
       });
       setResult({ siteId: submission.site_id });
       toast.success(t("report.submittedToast"));
@@ -202,6 +231,9 @@ export function ReportWizard() {
     setNote("");
     setSubmitError(null);
     setGeo({ status: "idle" });
+    setOverride(null);
+    setManualMode(false);
+    detector.reset();
   }
 
   if (!supabaseEnv.configured) {
@@ -242,6 +274,12 @@ export function ReportWizard() {
 
   const busy = phase !== "idle";
   const locationGranted = geo.status === "granted";
+  const detectorBusy =
+    !manualMode && (detector.status === "loading" || detector.status === "running");
+  const detectorFailed = !manualMode && detector.status === "error";
+  const stageLabel = detector.stage
+    ? t(`detector.stages.${detector.stage}`)
+    : t("detector.stages.downloading");
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -402,62 +440,108 @@ export function ReportWizard() {
             <h2 className="font-display text-lg font-semibold text-foreground">
               {t("report.step2")}
             </h2>
-            <Button variant="secondary" size="sm" onClick={() => setStep(1)}>
-              <RotateCcw aria-hidden="true" />
-              {t("report.changePhoto")}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {manualMode ? null : (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => void detector.run(compressed!.blob)}
+                  disabled={detectorBusy}
+                >
+                  <RotateCcw aria-hidden="true" />
+                  {t("detector.retry")}
+                </Button>
+              )}
+              <Button variant="secondary" size="sm" onClick={() => setStep(1)}>
+                {t("report.changePhoto")}
+              </Button>
+            </div>
           </div>
 
-          <DetectionOverlay
-            detections={mockDetections}
-            categoryLabels={categoryLabels}
-            className="aspect-[16/10] border border-[var(--border-subtle)] bg-[var(--bg-canvas-elevated)]"
-          >
-            {previewUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- local blob preview
-              <img
-                src={previewUrl}
-                alt={t("report.photoAlt")}
-                className="h-full w-full object-cover"
-              />
-            ) : null}
-          </DetectionOverlay>
+          <p className="text-xs leading-relaxed text-foreground-muted">{t("detector.hint")}</p>
 
-          <p className="text-xs leading-relaxed text-foreground-muted">{t("report.overlayHint")}</p>
-
-          <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
-            <div className="space-y-2">
-              <h3 className="text-xs font-semibold text-foreground-secondary">
-                {t("report.detectedItems")}
-              </h3>
-              <ul className="space-y-1.5">
-                {mockDetections.map((detection) => (
-                  <li
-                    key={detection.id}
-                    className="flex items-center gap-2 rounded-lg bg-[var(--glass-1-bg)] px-3 py-2 text-xs"
-                  >
-                    <SeverityBadge
-                      level={detection.severity}
-                      label={categoryLabels[detection.labelKey] ?? detection.labelKey}
-                    />
-                    <span className="ms-auto font-mono text-[10px] tabular-nums text-foreground-muted">
-                      {Math.round(detection.confidence * 100)}%
-                    </span>
-                  </li>
-                ))}
-              </ul>
+          {detectorBusy ? (
+            <div className="space-y-3 rounded-xl bg-[var(--glass-1-bg)] p-4" aria-live="polite">
+              <div className="flex items-center gap-2 text-xs font-medium text-foreground-secondary">
+                <LoaderCircle aria-hidden="true" className="size-4 animate-spin text-accent" />
+                {stageLabel}
+                {detector.stage === "downloading" && detector.progress !== null
+                  ? ` ${detector.progress}%`
+                  : null}
+              </div>
+              <div className="h-1.5 overflow-hidden rounded-full bg-[var(--border-subtle)]">
+                <div
+                  className="h-full rounded-full bg-accent transition-[width] duration-200"
+                  style={{
+                    width:
+                      detector.stage === "downloading" && detector.progress !== null
+                        ? `${detector.progress}%`
+                        : "35%",
+                  }}
+                />
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button variant="ghost" size="sm" onClick={continueManually}>
+                  {t("detector.continueManual")}
+                </Button>
+              </div>
             </div>
-            <div className="flex flex-col items-center justify-center gap-1 rounded-lg bg-[var(--accent-soft)] px-4 py-3">
+          ) : null}
+
+          {detectorFailed ? (
+            <ErrorState
+              title={t("detector.unavailableTitle")}
+              description={t(`detector.errors.${detector.error?.code ?? "UNKNOWN"}` as never)}
+              retryLabel={t("detector.retry")}
+              onRetry={() => void detector.run(compressed!.blob)}
+            />
+          ) : null}
+
+          {detectorFailed || manualMode ? (
+            <Button variant="secondary" size="sm" onClick={continueManually}>
+              <Sparkles aria-hidden="true" />
+              {t("detector.continueManual")}
+            </Button>
+          ) : null}
+
+          {!detectorBusy ? (
+            <EditableDetections
+              imageUrl={previewUrl}
+              detections={editable}
+              onChange={setOverride}
+              classOptions={classOptions}
+              defaultClass="mixed"
+            />
+          ) : null}
+
+          {apiDetections.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-4 rounded-lg bg-[var(--accent-soft)] px-4 py-3">
               <SeverityRing
-                level={(severityPreview.data?.level ?? 3) as 1 | 2 | 3 | 4 | 5}
-                score={severityPreview.data?.score}
-                size={84}
-                strokeWidth={7}
+                level={(severityPreview.data?.level ?? 1) as 1 | 2 | 3 | 4 | 5}
+                score={severityPreview.data?.score ?? 0}
+                size={76}
+                strokeWidth={6}
                 label={t("severity.label")}
               />
-              <span className="text-[9px] text-foreground-muted">{t("report.serverPreview")}</span>
+              <div className="text-[11px] text-foreground-muted">
+                <p className="font-semibold text-foreground-secondary">
+                  {t("report.serverPreview")}
+                </p>
+                <p className="mt-0.5 max-w-xs leading-relaxed">{t("detector.severityNote")}</p>
+              </div>
             </div>
-          </div>
+          ) : null}
+
+          <DetectorDebugPanel
+            info={{
+              status: manualMode ? "manual" : detector.status,
+              backend: detector.backend,
+              loadMs: detector.loadMs,
+              inferenceMs: detector.inferenceMs,
+              modelVersion: detector.modelVersion,
+              errorCode: detector.error?.code ?? null,
+            }}
+          />
         </GlassCard>
       ) : null}
 
@@ -489,9 +573,10 @@ export function ReportWizard() {
               </dd>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <dt className="text-foreground-muted">{t("report.detectedItems")}</dt>
+              <dt className="text-foreground-muted">{t("detector.title")}</dt>
               <dd className="font-mono tabular-nums text-foreground-secondary">
-                {mockDetections.length}
+                {apiDetections.length}
+                {userEdited ? ` · ${t("detector.sourceEdited")}` : ""}
               </dd>
             </div>
           </dl>
@@ -510,7 +595,7 @@ export function ReportWizard() {
 
           {submitError ? (
             <p role="alert" className="text-xs leading-relaxed text-severe">
-              {submitError}
+              {t(`errors.codes.${errorCodeFromMessage(submitError)}` as never)}
             </p>
           ) : null}
 
