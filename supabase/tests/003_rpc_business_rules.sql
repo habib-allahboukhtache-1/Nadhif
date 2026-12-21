@@ -12,6 +12,12 @@ set search_path = public, extensions;
 
 select no_plan();
 
+-- Isolate from any locally seeded demo data (rolled back at the end).
+delete from public.sites;
+delete from public.site_confirmations;
+delete from public.report_flags;
+delete from public.points_ledger;
+
 -- Fixtures ------------------------------------------------------------------
 insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
 values

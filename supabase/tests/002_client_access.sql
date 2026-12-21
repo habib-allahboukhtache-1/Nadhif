@@ -9,6 +9,13 @@ set search_path = public, extensions;
 
 select no_plan();
 
+-- Isolate from any locally seeded demo data. This runs inside the test
+-- transaction and is rolled back, so the local database is untouched.
+delete from public.sites;
+delete from public.site_confirmations;
+delete from public.report_flags;
+delete from public.points_ledger;
+
 -- Fixtures (as the database owner, which bypasses RLS) -----------------------
 insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
 values
