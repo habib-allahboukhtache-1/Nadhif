@@ -59,6 +59,19 @@ All assets, fonts, libraries, and future models/services used in Nadhif must be 
 | Vercel Hobby                             | $0 non-commercial tier                | Hard usage limits, no credit card.                                                                            |
 | Waste detection dataset & model          | TBD in Phase 3                        | Must verify dataset license (e.g., TACO / open datasets) before training and record exact URL + license here. |
 
+## Phase 2 Additions
+
+| Package / Component     | License            | Purpose                                                      |
+| ----------------------- | ------------------ | ------------------------------------------------------------ |
+| `@supabase/supabase-js` | MIT                | Postgres/Auth/Storage/Realtime client                        |
+| `@supabase/ssr`         | MIT                | SSR-safe cookie-based Supabase clients                       |
+| `@tanstack/react-query` | MIT                | Typed data fetching, caching and realtime invalidation       |
+| `supabase` CLI          | MIT                | Local stack management, migrations and type generation       |
+| Supabase platform       | Apache-2.0         | Hosted Postgres/Auth/Storage/Realtime (free tier)            |
+| PostgreSQL              | PostgreSQL License | Database engine                                              |
+| PostGIS                 | GPL-2.0-or-later   | Spatial extension (server-side only, not redistributed here) |
+| pgTAP                   | PostgreSQL License | Database test framework installed in the local stack         |
+
 ## Repository License
 
 MIT — see `LICENSE`.

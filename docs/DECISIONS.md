@@ -77,3 +77,54 @@ Short, judge-ready log of important choices, alternatives considered, and why.
 
 - **Decision:** Report the real mobile Lighthouse scores (Performance 83, Accessibility 100, Best Practices 100, SEO 100) rather than claiming the ≥90 performance target was met.
 - **Why:** The remaining bottleneck is LCP/hydration under simulated slow 4G with 4× CPU throttling. `font-display: optional` was tested and produced no measurable gain, so it was reverted in favor of brand fidelity. The hackathon rules forbid inventing metrics.
+
+## D016 — Public-read photo buckets (demo simplicity) with a privacy plan
+
+- **Decision:** `report-photos` and `cleanup-photos` are public-read buckets; uploads are restricted to `<auth.uid()>/...` with 1.5 MB and WebP/JPEG limits. Privacy relies on client-side EXIF stripping, flag/hide and moderator tools.
+- **Alternative considered:** private buckets with signed URLs (stronger privacy, but slower demo, no CDN caching, more moving parts).
+- **Why:** For a 2-minute demo, public read keeps image loading instant and zero-cost. Revisit in Phase 6 together with face/plate blurring and a retention policy. Recorded in `docs/SECURITY.md`.
+
+## D017 — RPC-only writes with SECURITY DEFINER
+
+- **Decision:** Clients get no INSERT/UPDATE/DELETE grants on domain tables. Every mutation is an RPC with `SECURITY DEFINER`, `set search_path = ''` and fully qualified names. Internal helpers are revoked from `anon`/`authenticated`.
+- **Why:** A single authorization surface that can be tested (pgTAP) and reasoned about, instead of trusting the client to send correct scores, counts or ownership.
+
+## D018 — PostGIS geography(Point,4326) with GiST indexes
+
+- **Decision:** Store site and report locations as `geography(Point,4326)` with GiST indexes and use `ST_DWithin`/`ST_Distance` for dedupe and radius search.
+- **Why:** Meter-accurate distance on the sphere, index-backed nearest-first queries, and no projection bugs when the map arrives in Phase 4.
+
+## D019 — Anonymous-first auth with an upgrade path
+
+- **Decision:** Sign in anonymously on first visit (`signInAnonymously`), then upgrade to a permanent email account with `updateUser({email})` → `verifyOtp(type: 'email_change')` → `refreshSession()`.
+- **Why:** Zero friction for citizens reporting waste; data survives when they choose to keep it. Verified in Supabase's official "Convert an anonymous user" guide. Anonymous accounts are not auto-deleted by Supabase, so Phase 6 should add a cleanup job.
+
+## D020 — Static pages + client-side data fetching
+
+- **Decision:** Keep marketing pages static; fetch dynamic data in the browser with TanStack Query against RLS-protected RPCs. Do not render per-user metadata in shared static HTML.
+- **Why:** Supabase explicitly cautions that static rendering can cache user metadata across anonymous users. Client-only auth state avoids that class of bug while keeping pages fast and cacheable.
+
+## D021 — Heuristics are versioned, centralized and tunable
+
+- **Decision:** `severity-v1` and `priority-v1` live only in SQL, are recorded on each report/site, and their weights/thresholds are rows in `app_config`.
+- **Why:** Judges and reviewers can see exactly why a site ranks where it does, and Phase 3 can replace one formula without touching the schema. These are documented assumptions, not validated science.
+
+## D022 — Explicit demo seeder, never automatic
+
+- **Decision:** ~60 demo sites come only from `pnpm seed:demo`, which needs `SUPABASE_SECRET_KEY` in the shell and sets `is_demo = true` on every row. `supabase db reset` never creates fake content.
+- **Why:** The app must be honest by default and the public repo must never contain a key. A judge running a clean clone gets an empty database with honest empty states, not fake data.
+
+## D023 — New Supabase API key names
+
+- **Decision:** Use `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_...`) in the app and `SUPABASE_SECRET_KEY` (`sb_secret_...`) only in the developer shell. Legacy `anon`/`service_role` JWTs are not used.
+- **Why:** Verified in the official API keys docs (December 2026): Supabase is deprecating the legacy keys in early 2027 and blocks secret keys in browsers.
+
+## D024 — Backend end-to-end tests are opt-in
+
+- **Decision:** The Playwright flow that submits a real report and proves Realtime runs only with `NADHIF_E2E_BACKEND=1` (and a local Supabase stack).
+- **Why:** CI on free GitHub runners has no Supabase project or keys; keeping the test gated means CI stays green and honest while developers can run the full proof locally. Ran locally: 4 backend tests pass in both desktop and mobile projects.
+
+## D025 — Unknown site IDs show a client not-found state (HTTP 200)
+
+- **Decision:** `/sites/[id]` is a dynamic shell with client data fetching; an unknown id renders the localized "Site not found" state with HTTP 200.
+- **Why:** Returning a real 404 would require a second server-side query and making the page fully dynamic per request. Documented as a Phase 2 tradeoff; revisit with server-side preflight in Phase 4.

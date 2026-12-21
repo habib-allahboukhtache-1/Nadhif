@@ -27,7 +27,7 @@ Citizens photograph illegal dumping sites. An in-browser computer-vision model (
 
 - **Frontend:** Next.js 16 (App Router, `src/proxy.ts`), TypeScript strict, Tailwind CSS v4 (`@theme` CSS-first), Radix UI primitives, Motion (`motion/react`), `next-intl` v4 (`en`, `fr`, `ar` with full RTL), `lucide-react`, `pnpm`.
 - **Map (Phase 4):** MapLibre GL JS + OpenFreeMap keyless vector tiles (MIT; requires OpenMapTiles & OSM attribution).
-- **Backend (Phase 2):** Supabase free tier (Postgres, PostGIS, Auth, Storage, Realtime, RLS).
+- **Backend (Phase 2, current):** Supabase (Postgres 17 + PostGIS, Auth, Storage, Realtime, RLS). Local stack via Docker; free-tier hosted project for deployment. Clients never write tables directly: all mutations go through RPCs.
 - **ML (Phase 3):** Trained on free Kaggle/Colab GPU, exported to ONNX, executed in-browser via ONNX Runtime Web (WASM + WebGPU when available).
 - **Hosting (Phase 7):** Vercel Hobby ($0, hard usage caps) or Cloudflare Pages.
 - **Quality:** GitHub Actions CI (lint, typecheck, test, build), Vitest + Testing Library, Playwright.
@@ -35,9 +35,10 @@ Citizens photograph illegal dumping sites. An in-browser computer-vision model (
 ## Repository Structure
 
 - `apps/web/` — Next.js App Router web app
-- `ml/` — Training scripts, notebooks, and ONNX export pipeline (placeholder in Phase 1)
-- `supabase/` — SQL migrations, PostGIS schema, RLS policies (placeholder in Phase 1)
+- `ml/` — Training scripts, notebooks, and ONNX export pipeline (Phase 3 placeholder)
+- `supabase/` — SQL migrations, PostGIS schema, RLS policies, pgTAP tests, local config
 - `docs/` — Architecture decisions, licenses, i18n review, reports, screenshots
+- `scripts/` — Root tooling (`db-types.mjs`)
 
 ## Common Commands (from repo root)
 
@@ -50,11 +51,16 @@ Citizens photograph illegal dumping sites. An in-browser computer-vision model (
 - `pnpm test:e2e` — Run Playwright smoke tests
 - `pnpm format` — Format code with Prettier
 - `pnpm format:check` — Verify Prettier formatting
+- `pnpm db:types` — Regenerate TypeScript types from the local Supabase DB
+- `pnpm db:reset` — Reapply all migrations + `supabase/seed.sql` locally
+- `pnpm db:test` — Run the pgTAP security/business test suite
+- `pnpm seed:demo` — Explicitly seed ~60 demo sites (requires `SUPABASE_SECRET_KEY` in the shell; never automatic)
+- `$env:NADHIF_E2E_BACKEND="1"; pnpm test:e2e` — Include the real-backend Playwright flow
 
 ## Roadmap
 
-- **P1 (current):** Foundation, design system, logo, app shell (mock data only)
-- **P2:** Supabase schema, PostGIS, RLS, auth, storage
+- **P1 (done):** Foundation, design system, logo, app shell (mock data only)
+- **P2 (current):** Supabase schema, PostGIS, RLS, auth, storage, realtime, real data in the app
 - **P3:** Computer vision pipeline (train → ONNX → ONNX Runtime Web)
 - **P4:** Core flows (camera report, detection overlay, live MapLibre map)
 - **P5:** Verification & intelligence (before/after verify, hotspots, volunteer claims, impact dashboard)
@@ -66,13 +72,18 @@ Citizens photograph illegal dumping sites. An in-browser computer-vision model (
 - **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, `style:`, `chore:`, `test:`, `refactor:`). Keep commits small and focused.
 - **Code style:** Simple, readable TypeScript. Strict mode enabled. Comment only when intent is non-obvious.
 - **Mock data:** Keep inside `apps/web/src/lib/mock/` and surface the demo-data badge on every page displaying mock records.
+- **Demo rows:** Any seeded or demo database row must have `is_demo = true`, and the UI must label it.
+- **Secrets:** Only `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` may reach the app. `SUPABASE_SECRET_KEY` lives only in the developer shell for explicit scripts.
+- **Database writes:** Always through `SECURITY DEFINER` RPCs with `set search_path = ''`; never add client INSERT/UPDATE/DELETE grants.
+- **SQL style:** One migration per concern, idempotent where practical, commented.
 - **i18n:** Add every UI string to `apps/web/messages/{en,fr,ar}.json`. Document new/updated `fr` and `ar` strings in `docs/I18N_REVIEW.md` for human proofreading.
 
-## Phase 1 Definition of Done
+## Phase 2 Definition of Done
 
-- `pnpm install` and `pnpm dev` work from a clean clone
-- Lint, typecheck, unit tests, build, and Playwright smoke tests pass
-- Every route renders with mock data in `en`, `fr`, `ar` (RTL) and dark/light themes
-- Complete Nadhif brand set exported to `apps/web/public/brand/` and showcased on `/brand`
-- Screenshots saved to `docs/screenshots/`
-- `docs/PHASE1_REPORT.md`, `docs/I18N_REVIEW.md`, `docs/DECISIONS.md`, and `docs/LICENSES.md` complete
+- `supabase db reset` applies every migration and the seed file cleanly
+- pgTAP security/business tests pass (`pnpm db:test`)
+- Lint, typecheck, unit tests, production build pass
+- Real report submission from the app appears on the detail page, in the site list and in a second tab via Realtime
+- `impact_stats` shows real figures or honest empty states
+- No secret is committed (`.env.local` ignored; only publishable keys in the app)
+- `docs/PHASE2_REPORT.md`, `DATA_MODEL.md`, `API.md`, `SECURITY.md` complete
