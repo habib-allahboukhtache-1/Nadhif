@@ -5,6 +5,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 import { CommandPalette } from "./command-palette";
+import { AuthMenu } from "./auth-menu";
 import { LanguageSwitcher } from "./language-switcher";
 import { ALL_NAV } from "./nav-items";
 import { ThemeSwitcher } from "./theme-switcher";
@@ -53,6 +54,7 @@ export function SiteHeader() {
 
           <div className="ms-auto flex items-center gap-1 lg:ms-0">
             <CommandPalette />
+            <AuthMenu />
             <LanguageSwitcher />
             <ThemeSwitcher />
           </div>

@@ -1,49 +1,76 @@
 "use client";
 
-import { ArrowRight, MapPin, RotateCcw, Search } from "lucide-react";
+import { ArrowRight, MapPin, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import * as React from "react";
 import { Link } from "@/i18n/navigation";
-import { DEMO_SITES } from "@/lib/mock/sites";
-import type { SiteStatus } from "@/lib/types";
+import { DEMO_BBOX, useSitesInBbox, type SiteStatus } from "@/lib/data/use-sites";
+import { supabaseEnv } from "@/lib/supabase/env";
+import type { SeverityLevel } from "@/lib/types";
 import { SeverityBadge, StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
 import { GlassCard } from "@/components/ui/glass-card";
-import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { FauxMap } from "./faux-map";
+import { Skeleton } from "@/components/ui/skeleton";
+import { FauxMap, type FauxMapPin } from "./faux-map";
 
-const STATUSES: SiteStatus[] = ["reported", "verified", "claimed", "cleaned"];
+const STATUSES: SiteStatus[] = ["reported", "verified", "claimed", "cleaned", "rejected"];
+
+const toX = (lng: number) =>
+  Math.min(
+    97,
+    Math.max(3, ((lng - DEMO_BBOX.minLng) / (DEMO_BBOX.maxLng - DEMO_BBOX.minLng)) * 100),
+  );
+const toY = (lat: number) =>
+  Math.min(
+    97,
+    Math.max(3, ((DEMO_BBOX.maxLat - lat) / (DEMO_BBOX.maxLat - DEMO_BBOX.minLat)) * 100),
+  );
 
 export function MapExplorer() {
   const t = useTranslations();
-  const [query, setQuery] = useState("");
-  const [status, setStatus] = useState<"all" | SiteStatus>("all");
-  const [minSeverity, setMinSeverity] = useState(1);
-  const [selectedId, setSelectedId] = useState<string | undefined>(DEMO_SITES[0]?.id);
+  const [status, setStatus] = React.useState<"all" | SiteStatus>("all");
+  const [minSeverity, setMinSeverity] = React.useState(1);
+  const [selectedId, setSelectedId] = React.useState<string | undefined>();
 
-  const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return DEMO_SITES.filter((site) => {
-      if (status !== "all" && site.status !== status) return false;
-      if (site.severity < minSeverity) return false;
-      if (!needle) return true;
-      return (
-        site.area.toLowerCase().includes(needle) ||
-        site.code.toLowerCase().includes(needle) ||
-        t(`sites.${site.titleKey}`).toLowerCase().includes(needle)
-      );
-    }).sort((a, b) => b.priorityScore - a.priorityScore);
-  }, [query, status, minSeverity, t]);
+  const { data, isLoading, isError, refetch } = useSitesInBbox({
+    status: status === "all" ? null : status,
+    severityMin: minSeverity,
+  });
 
-  const selected = filtered.find((site) => site.id === selectedId) ?? filtered[0];
-  const hasFilters = query !== "" || status !== "all" || minSeverity > 1;
+  const pins: FauxMapPin[] = (data ?? []).map((site) => ({
+    id: site.id,
+    x: toX(site.lng),
+    y: toY(site.lat),
+    severity: site.severity_level as SeverityLevel,
+    label: `${site.status} · ${t("severity.label")} ${site.severity_level}/5`,
+  }));
+
+  const selected = data?.find((site) => site.id === selectedId) ?? data?.[0];
+  const hasFilters = status !== "all" || minSeverity > 1;
+  const hasDemoRows = (data ?? []).some((site) => site.is_demo);
 
   function resetFilters() {
-    setQuery("");
     setStatus("all");
     setMinSeverity(1);
+  }
+
+  if (!supabaseEnv.configured) {
+    return (
+      <EmptyState
+        title={t("backend.notConfiguredTitle")}
+        description={t("backend.notConfiguredBody")}
+        action={
+          <Button asChild variant="secondary" size="sm">
+            <Link prefetch={false} href="/about">
+              {t("nav.about")}
+            </Link>
+          </Button>
+        }
+      />
+    );
   }
 
   return (
@@ -53,76 +80,85 @@ export function MapExplorer() {
         elevation={2}
         className="order-2 flex flex-col gap-4 p-4 lg:order-1 lg:max-h-[640px]"
       >
-        <div className="space-y-2">
-          <div className="relative">
-            <Search
-              aria-hidden="true"
-              className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-foreground-muted"
-            />
-            <Input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={t("map.searchPlaceholder")}
-              aria-label={t("map.searchPlaceholder")}
-              className="ps-9"
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <Select
-              aria-label={t("map.filterStatus")}
-              value={status}
-              onChange={(event) => setStatus(event.target.value as "all" | SiteStatus)}
-            >
-              <option value="all">{t("map.filterAll")}</option>
-              {STATUSES.map((value) => (
-                <option key={value} value={value}>
-                  {t(`status.${value}`)}
-                </option>
-              ))}
-            </Select>
-            <Select
-              aria-label={t("map.filterSeverity")}
-              value={minSeverity}
-              onChange={(event) => setMinSeverity(Number(event.target.value))}
-            >
-              {[1, 2, 3, 4, 5].map((level) => (
-                <option key={level} value={level}>
-                  {`${level}+ · ${t(`severity.${level as 1 | 2 | 3 | 4 | 5}`)}`}
-                </option>
-              ))}
-            </Select>
-          </div>
+        <div className="grid grid-cols-2 gap-2">
+          <Select
+            aria-label={t("map.filterStatus")}
+            value={status}
+            onChange={(event) => setStatus(event.target.value as "all" | SiteStatus)}
+          >
+            <option value="all">{t("map.filterAll")}</option>
+            {STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {t(`status.${value}`)}
+              </option>
+            ))}
+          </Select>
+          <Select
+            aria-label={t("map.filterSeverity")}
+            value={minSeverity}
+            onChange={(event) => setMinSeverity(Number(event.target.value))}
+          >
+            {[1, 2, 3, 4, 5].map((level) => (
+              <option key={level} value={level}>
+                {`${level}+ · ${t(`severity.${level as 1 | 2 | 3 | 4 | 5}`)}`}
+              </option>
+            ))}
+          </Select>
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xs font-semibold tracking-wide text-foreground-secondary">
             {t("map.listTitle")}
             <span className="ms-1.5 font-mono text-[10px] font-normal text-foreground-muted">
-              ({filtered.length})
+              ({data?.length ?? 0})
             </span>
           </h2>
-          {hasFilters ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={resetFilters}
-              className="h-7 px-2 text-[11px]"
-            >
-              <RotateCcw aria-hidden="true" className="size-3" />
-              {t("map.resetFilters")}
-            </Button>
-          ) : null}
+          <div className="flex items-center gap-1.5">
+            {hasDemoRows ? (
+              <span className="rounded-full bg-[var(--warning-soft)] px-2 py-0.5 text-[10px] font-semibold text-warning">
+                {t("demo.badge")}
+              </span>
+            ) : null}
+            {hasFilters ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={resetFilters}
+                className="h-7 px-2 text-[11px]"
+              >
+                <RotateCcw aria-hidden="true" className="size-3" />
+                {t("map.resetFilters")}
+              </Button>
+            ) : null}
+          </div>
         </div>
 
-        {filtered.length === 0 ? (
+        {isLoading ? (
+          <div className="space-y-2" aria-label={t("common.loading")}>
+            {[0, 1, 2, 3].map((index) => (
+              <div key={index} className="space-y-2 rounded-lg p-3">
+                <Skeleton className="h-3 w-3/4" />
+                <Skeleton className="h-4 w-1/2" />
+              </div>
+            ))}
+          </div>
+        ) : isError ? (
+          <ErrorState
+            title={t("errors.genericTitle")}
+            description={t("errors.genericBody")}
+            retryLabel={t("errors.retry")}
+            onRetry={() => void refetch()}
+          />
+        ) : (data?.length ?? 0) === 0 ? (
           <EmptyState
             title={t("map.emptyTitle")}
             description={t("map.emptyBody")}
             action={
-              <Button variant="secondary" size="sm" onClick={resetFilters}>
-                {t("map.resetFilters")}
-              </Button>
+              hasFilters ? (
+                <Button variant="secondary" size="sm" onClick={resetFilters}>
+                  {t("map.resetFilters")}
+                </Button>
+              ) : undefined
             }
           />
         ) : (
@@ -130,7 +166,7 @@ export function MapExplorer() {
             className="flex flex-col gap-1.5 overflow-y-auto pe-1 lg:min-h-0 lg:flex-1"
             aria-label={t("map.listTitle")}
           >
-            {filtered.map((site) => {
+            {(data ?? []).map((site) => {
               const active = selected?.id === site.id;
               return (
                 <li key={site.id}>
@@ -148,20 +184,28 @@ export function MapExplorer() {
                       <span
                         aria-hidden="true"
                         className="size-2 shrink-0 rounded-full"
-                        style={{ backgroundColor: `var(--severity-${site.severity})` }}
+                        style={{ backgroundColor: `var(--severity-${site.severity_level})` }}
                       />
-                      <span className="truncate text-xs font-semibold text-foreground">
-                        {t(`sites.${site.titleKey}`)}
+                      <span className="truncate font-mono text-[11px] font-semibold text-foreground">
+                        NDH-{site.id.slice(0, 6).toUpperCase()}
                       </span>
-                      <span className="ms-auto font-mono text-[10px] text-foreground-muted">
-                        {site.code}
+                      {site.is_demo ? (
+                        <span className="rounded-full bg-[var(--warning-soft)] px-1.5 py-0.5 text-[9px] font-semibold text-warning">
+                          {t("demo.badge")}
+                        </span>
+                      ) : null}
+                      <span className="ms-auto font-mono text-[10px] tabular-nums text-foreground-muted">
+                        #{site.priority_score.toFixed(0)}
                       </span>
                     </div>
-                    <div className="mt-1.5 flex items-center gap-2">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       <StatusBadge status={site.status} label={t(`status.${site.status}`)} />
-                      <SeverityBadge level={site.severity} label={t(`severity.${site.severity}`)} />
-                      <span className="ms-auto font-mono text-[10px] tabular-nums text-foreground-muted">
-                        #{site.priorityScore}
+                      <SeverityBadge
+                        level={site.severity_level as SeverityLevel}
+                        label={t(`severity.${site.severity_level as 1 | 2 | 3 | 4 | 5}`)}
+                      />
+                      <span className="ms-auto font-mono text-[9px] text-foreground-muted">
+                        {site.report_count} × · {site.confirmation_count} ✓
                       </span>
                     </div>
                   </button>
@@ -180,11 +224,11 @@ export function MapExplorer() {
         >
           <div className="relative h-full w-full overflow-hidden rounded-lg">
             <FauxMap
-              sites={filtered}
+              pins={pins}
               selectedId={selected?.id}
               onSelect={setSelectedId}
-              getLabel={(site) => t(`sites.${site.titleKey}`)}
               attribution={t("map.attribution")}
+              attributionPosition="top"
             />
             {selected ? (
               <div className="glass-3 glass-grain absolute inset-x-2 bottom-6 rounded-xl p-3 sm:inset-x-3 sm:bottom-6">
@@ -193,10 +237,13 @@ export function MapExplorer() {
                     <MapPin aria-hidden="true" className="size-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-semibold text-foreground">
-                      {t(`sites.${selected.titleKey}`)}
+                    <p className="truncate font-mono text-xs font-semibold text-foreground">
+                      NDH-{selected.id.slice(0, 6).toUpperCase()}
                     </p>
-                    <p className="truncate text-[10px] text-foreground-muted">{selected.area}</p>
+                    <p className="truncate text-[10px] text-foreground-muted">
+                      {selected.lat.toFixed(4)}, {selected.lng.toFixed(4)} · {t("severity.label")}{" "}
+                      {selected.severity_level}/5
+                    </p>
                   </div>
                   <Button asChild size="sm">
                     <Link prefetch={false} href={`/sites/${selected.id}`}>

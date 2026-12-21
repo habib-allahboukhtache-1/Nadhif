@@ -1,27 +1,36 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import type { WasteSite } from "@/lib/types";
+import type { SeverityLevel } from "@/lib/types";
+
+export interface FauxMapPin {
+  id: string;
+  /** Normalized position (0–100) inside the canvas. */
+  x: number;
+  y: number;
+  severity: SeverityLevel;
+  label: string;
+}
 
 /**
- * Phase 1 placeholder map canvas. Real MapLibre GL JS + OpenFreeMap tiles land
+ * Phase 1/2 placeholder map canvas. Real MapLibre GL JS + OpenFreeMap tiles land
  * in Phase 4. Pin positions use physical left/top percentages on purpose:
  * geographic coordinates must never mirror in RTL layouts.
  */
 export function FauxMap({
-  sites,
+  pins,
   selectedId,
   onSelect,
-  getLabel,
   className,
   attribution,
+  attributionPosition = "bottom",
 }: {
-  sites: WasteSite[];
+  pins: FauxMapPin[];
   selectedId?: string;
   onSelect?: (id: string) => void;
-  getLabel?: (site: WasteSite) => string;
   className?: string;
   attribution?: string;
+  attributionPosition?: "top" | "bottom";
 }) {
   return (
     <div className={cn("relative h-full w-full overflow-hidden", className)}>
@@ -113,27 +122,21 @@ export function FauxMap({
         />
       </svg>
 
-      {sites.map((site) => {
-        const selected = site.id === selectedId;
-        const label = getLabel?.(site);
-        const pinStyle = {
-          left: `${site.mapX}%`,
-          top: `${site.mapY}%`,
-        } as React.CSSProperties;
-
+      {pins.map((pin) => {
+        const selected = pin.id === selectedId;
         const dot = (
           <span className="relative flex items-center justify-center">
             {selected ? (
               <span
                 aria-hidden="true"
                 className="absolute size-7 animate-ping rounded-full opacity-30 motion-reduce:animate-none"
-                style={{ backgroundColor: `var(--severity-${site.severity})` }}
+                style={{ backgroundColor: `var(--severity-${pin.severity})` }}
               />
             ) : null}
             <span
               className="relative flex size-6 items-center justify-center rounded-full border-2 border-white/70 shadow-lg transition-transform duration-200"
               style={{
-                backgroundColor: `var(--severity-${site.severity})`,
+                backgroundColor: `var(--severity-${pin.severity})`,
                 transform: selected ? "scale(1.18)" : undefined,
               }}
             >
@@ -145,9 +148,9 @@ export function FauxMap({
         if (!onSelect) {
           return (
             <span
-              key={site.id}
+              key={pin.id}
               className="absolute -translate-x-1/2 -translate-y-1/2"
-              style={pinStyle}
+              style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
             >
               {dot}
             </span>
@@ -156,14 +159,14 @@ export function FauxMap({
 
         return (
           <button
-            key={site.id}
+            key={pin.id}
             type="button"
-            onClick={() => onSelect(site.id)}
+            onClick={() => onSelect(pin.id)}
             aria-pressed={selected}
-            aria-label={label ?? site.code}
-            title={label}
+            aria-label={pin.label}
+            title={pin.label}
             className="absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-            style={pinStyle}
+            style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
           >
             {dot}
           </button>
@@ -182,7 +185,12 @@ export function FauxMap({
         <span className="font-mono text-[9px] text-foreground-muted">500 m</span>
       </div>
       {attribution ? (
-        <p className="absolute bottom-2 end-2 max-w-[70%] text-end text-[8px] leading-tight text-foreground-muted/80">
+        <p
+          className={cn(
+            "absolute end-2 max-w-[70%] text-end text-[8px] leading-tight text-foreground-muted/80",
+            attributionPosition === "top" ? "top-3 me-10" : "bottom-2",
+          )}
+        >
           {attribution}
         </p>
       ) : null}

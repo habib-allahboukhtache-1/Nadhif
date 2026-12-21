@@ -123,11 +123,9 @@ export function WeeklyActivityChart({
 export function CategoryBreakdownChart({
   rows,
   title,
-  categoryLabels,
 }: {
-  rows: Array<{ category: string; count: number; severity: 1 | 2 | 3 | 4 | 5 }>;
+  rows: Array<{ label: string; count: number; color: string }>;
   title: string;
-  categoryLabels: Record<string, string>;
 }) {
   const max = Math.max(1, ...rows.map((row) => row.count));
 
@@ -136,11 +134,9 @@ export function CategoryBreakdownChart({
       <figcaption className="text-sm font-semibold text-foreground">{title}</figcaption>
       <ul className="space-y-3">
         {rows.map((row) => (
-          <li key={row.category} className="space-y-1.5">
+          <li key={row.label} className="space-y-1.5">
             <div className="flex items-center justify-between gap-3 text-xs">
-              <span className="text-foreground-secondary">
-                {categoryLabels[row.category] ?? row.category}
-              </span>
+              <span className="text-foreground-secondary">{row.label}</span>
               <span className="font-mono tabular-nums text-foreground-muted">{row.count}</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-[var(--border-subtle)]">
@@ -148,7 +144,7 @@ export function CategoryBreakdownChart({
                 className="h-full rounded-full transition-[width] duration-500"
                 style={{
                   width: `${Math.round((row.count / max) * 100)}%`,
-                  backgroundColor: `var(--severity-${row.severity})`,
+                  backgroundColor: row.color,
                 }}
               />
             </div>

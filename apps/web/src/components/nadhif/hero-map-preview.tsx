@@ -71,8 +71,13 @@ export function HeroMapPreview() {
       <div className="glass-2 glass-grain absolute inset-0 overflow-hidden rounded-2xl p-2">
         <div className="relative h-full w-full overflow-hidden rounded-xl">
           <FauxMap
-            sites={sites}
-            getLabel={(site) => t(`sites.${site.titleKey}`)}
+            pins={sites.map((site) => ({
+              id: site.id,
+              x: site.mapX,
+              y: site.mapY,
+              severity: site.severity,
+              label: t(`sites.${site.titleKey}`),
+            }))}
             className="h-full"
             attribution={t("map.attribution")}
           />

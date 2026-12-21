@@ -57,11 +57,12 @@ export function SeverityBadge({
   );
 }
 
-const statusStyle: Record<SiteStatus, { color: string; className: string }> = {
+const statusStyle: Record<SiteStatus | "rejected", { color: string; className: string }> = {
   reported: { color: "var(--info)", className: "bg-[var(--info-soft)] text-info" },
   verified: { color: "var(--warning)", className: "bg-[var(--warning-soft)] text-warning" },
   claimed: { color: "var(--accent)", className: "bg-[var(--accent-soft)] text-accent" },
   cleaned: { color: "var(--severity-1)", className: "bg-[var(--accent-soft)] text-accent" },
+  rejected: { color: "var(--fg-muted)", className: "bg-[var(--glass-1-bg)] text-foreground-muted" },
 };
 
 export function StatusBadge({
@@ -69,7 +70,7 @@ export function StatusBadge({
   label,
   className,
 }: {
-  status: SiteStatus;
+  status: SiteStatus | "rejected";
   label: string;
   className?: string;
 }) {

@@ -7,7 +7,7 @@ export type WasteCategory =
 
 export interface DetectionBox {
   id: string;
-  labelKey: WasteCategory;
+  labelKey: string;
   confidence: number;
   /** Normalized coordinates [0..100] as percentages inside the image container */
   x: number;
