@@ -29,8 +29,14 @@ test-results/
 __pycache__/
 *.py[cod]
 .venv/
-ml/runs/
-ml/data/
+ml/runs/*/
+ml/runs/*.log
+ml/local_test/images/
+ml/local_test/*.json
+ml/data/annotations.json
+ml/data/images/
+ml/data/nadhif_coco/
+ml/artifacts/
 ml/weights/*.pt
 ml/weights/*.onnx
 
@@ -48,3 +54,7 @@ Thumbs.db
 
 # Lighthouse report artifact (results documented in docs/PHASE1_REPORT.md)
 docs/lighthouse-mobile.json
+
+# ONNX Runtime WASM assets (generated from node_modules) and model binaries
+apps/web/public/ort/
+apps/web/public/models/*.onnx
