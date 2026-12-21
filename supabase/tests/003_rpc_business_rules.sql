@@ -55,7 +55,7 @@ select is((select count(*)::int from public.sites), 1, 'the first report creates
 select is((select report_count from public.sites), 1, 'site report_count is 1');
 select ok((select severity_score > 0 from public.sites), 'server computed a severity score');
 select ok((select priority_score > 0 from public.sites), 'server computed a priority score');
-select ok((select severity_formula_version = 'severity-v1' from public.reports limit 1), 'formula version is recorded');
+select ok((select severity_formula_version from public.reports limit 1) = 'severity-v1.1', 'formula version is recorded');
 select ok((select (priority_breakdown -> 'components' -> 'severity') is not null from public.sites), 'priority breakdown is explainable');
 
 set local role authenticated;
