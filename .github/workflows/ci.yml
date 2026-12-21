@@ -38,6 +38,9 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
+      - name: Severity fixtures are in sync
+        run: node scripts/gen-severity-sql.mjs --check
+
       - name: Lint
         run: pnpm lint
 
