@@ -1,0 +1,907 @@
+{
+  "seed": 42,
+  "split": "val",
+  "source": "TACO annotations.json",
+  "images": [
+    {
+      "id": 4,
+      "file_name": "batch_1/000026.jpg"
+    },
+    {
+      "id": 7,
+      "file_name": "batch_1/000001.jpg"
+    },
+    {
+      "id": 16,
+      "file_name": "batch_1/000060.jpg"
+    },
+    {
+      "id": 19,
+      "file_name": "batch_1/000032.jpg"
+    },
+    {
+      "id": 30,
+      "file_name": "batch_1/000028.jpg"
+    },
+    {
+      "id": 48,
+      "file_name": "batch_1/000066.JPG"
+    },
+    {
+      "id": 50,
+      "file_name": "batch_1/000068.JPG"
+    },
+    {
+      "id": 56,
+      "file_name": "batch_1/000074.JPG"
+    },
+    {
+      "id": 64,
+      "file_name": "batch_1/000085.JPG"
+    },
+    {
+      "id": 73,
+      "file_name": "batch_1/000095.JPG"
+    },
+    {
+      "id": 78,
+      "file_name": "batch_1/000064.JPG"
+    },
+    {
+      "id": 79,
+      "file_name": "batch_1/000100.JPG"
+    },
+    {
+      "id": 81,
+      "file_name": "batch_1/000102.JPG"
+    },
+    {
+      "id": 85,
+      "file_name": "batch_1/000107.JPG"
+    },
+    {
+      "id": 90,
+      "file_name": "batch_1/000117.JPG"
+    },
+    {
+      "id": 102,
+      "file_name": "batch_10/000001.jpg"
+    },
+    {
+      "id": 103,
+      "file_name": "batch_10/000002.jpg"
+    },
+    {
+      "id": 104,
+      "file_name": "batch_10/000003.jpg"
+    },
+    {
+      "id": 110,
+      "file_name": "batch_10/000009.jpg"
+    },
+    {
+      "id": 116,
+      "file_name": "batch_10/000015.jpg"
+    },
+    {
+      "id": 117,
+      "file_name": "batch_10/000016.jpg"
+    },
+    {
+      "id": 119,
+      "file_name": "batch_10/000018.jpg"
+    },
+    {
+      "id": 124,
+      "file_name": "batch_10/000023.jpg"
+    },
+    {
+      "id": 139,
+      "file_name": "batch_10/000038.jpg"
+    },
+    {
+      "id": 140,
+      "file_name": "batch_10/000039.jpg"
+    },
+    {
+      "id": 148,
+      "file_name": "batch_10/000047.jpg"
+    },
+    {
+      "id": 150,
+      "file_name": "batch_10/000049.jpg"
+    },
+    {
+      "id": 154,
+      "file_name": "batch_10/000053.jpg"
+    },
+    {
+      "id": 164,
+      "file_name": "batch_10/000063.jpg"
+    },
+    {
+      "id": 167,
+      "file_name": "batch_10/000066.jpg"
+    },
+    {
+      "id": 193,
+      "file_name": "batch_10/000092.jpg"
+    },
+    {
+      "id": 200,
+      "file_name": "batch_10/000099.jpg"
+    },
+    {
+      "id": 201,
+      "file_name": "batch_11/000000.jpg"
+    },
+    {
+      "id": 204,
+      "file_name": "batch_11/000003.jpg"
+    },
+    {
+      "id": 210,
+      "file_name": "batch_11/000009.jpg"
+    },
+    {
+      "id": 212,
+      "file_name": "batch_11/000011.jpg"
+    },
+    {
+      "id": 219,
+      "file_name": "batch_11/000018.jpg"
+    },
+    {
+      "id": 221,
+      "file_name": "batch_11/000020.jpg"
+    },
+    {
+      "id": 222,
+      "file_name": "batch_11/000021.jpg"
+    },
+    {
+      "id": 223,
+      "file_name": "batch_11/000022.jpg"
+    },
+    {
+      "id": 236,
+      "file_name": "batch_11/000035.jpg"
+    },
+    {
+      "id": 245,
+      "file_name": "batch_11/000044.jpg"
+    },
+    {
+      "id": 261,
+      "file_name": "batch_11/000060.jpg"
+    },
+    {
+      "id": 267,
+      "file_name": "batch_11/000066.jpg"
+    },
+    {
+      "id": 268,
+      "file_name": "batch_11/000067.jpg"
+    },
+    {
+      "id": 270,
+      "file_name": "batch_11/000069.jpg"
+    },
+    {
+      "id": 271,
+      "file_name": "batch_11/000070.jpg"
+    },
+    {
+      "id": 275,
+      "file_name": "batch_11/000074.jpg"
+    },
+    {
+      "id": 287,
+      "file_name": "batch_11/000086.jpg"
+    },
+    {
+      "id": 303,
+      "file_name": "batch_12/000002.jpg"
+    },
+    {
+      "id": 305,
+      "file_name": "batch_12/000004.jpg"
+    },
+    {
+      "id": 316,
+      "file_name": "batch_12/000015.jpg"
+    },
+    {
+      "id": 317,
+      "file_name": "batch_12/000016.jpg"
+    },
+    {
+      "id": 322,
+      "file_name": "batch_12/000021.jpg"
+    },
+    {
+      "id": 332,
+      "file_name": "batch_12/000031.jpg"
+    },
+    {
+      "id": 337,
+      "file_name": "batch_12/000036.jpg"
+    },
+    {
+      "id": 340,
+      "file_name": "batch_12/000039.jpg"
+    },
+    {
+      "id": 362,
+      "file_name": "batch_12/000061.jpg"
+    },
+    {
+      "id": 367,
+      "file_name": "batch_12/000066.jpg"
+    },
+    {
+      "id": 375,
+      "file_name": "batch_12/000074.jpg"
+    },
+    {
+      "id": 380,
+      "file_name": "batch_12/000079.jpg"
+    },
+    {
+      "id": 388,
+      "file_name": "batch_12/000087.jpg"
+    },
+    {
+      "id": 389,
+      "file_name": "batch_12/000088.jpg"
+    },
+    {
+      "id": 392,
+      "file_name": "batch_12/000091.jpg"
+    },
+    {
+      "id": 395,
+      "file_name": "batch_12/000094.jpg"
+    },
+    {
+      "id": 408,
+      "file_name": "batch_13/000007.jpg"
+    },
+    {
+      "id": 416,
+      "file_name": "batch_13/000015.jpg"
+    },
+    {
+      "id": 418,
+      "file_name": "batch_13/000017.jpg"
+    },
+    {
+      "id": 430,
+      "file_name": "batch_13/000029.jpg"
+    },
+    {
+      "id": 431,
+      "file_name": "batch_13/000030.jpg"
+    },
+    {
+      "id": 436,
+      "file_name": "batch_13/000035.jpg"
+    },
+    {
+      "id": 437,
+      "file_name": "batch_13/000036.jpg"
+    },
+    {
+      "id": 438,
+      "file_name": "batch_13/000037.jpg"
+    },
+    {
+      "id": 445,
+      "file_name": "batch_13/000044.jpg"
+    },
+    {
+      "id": 455,
+      "file_name": "batch_13/000054.jpg"
+    },
+    {
+      "id": 456,
+      "file_name": "batch_13/000055.jpg"
+    },
+    {
+      "id": 481,
+      "file_name": "batch_13/000080.jpg"
+    },
+    {
+      "id": 484,
+      "file_name": "batch_13/000083.jpg"
+    },
+    {
+      "id": 487,
+      "file_name": "batch_13/000086.jpg"
+    },
+    {
+      "id": 488,
+      "file_name": "batch_13/000087.jpg"
+    },
+    {
+      "id": 497,
+      "file_name": "batch_13/000096.jpg"
+    },
+    {
+      "id": 500,
+      "file_name": "batch_13/000099.jpg"
+    },
+    {
+      "id": 504,
+      "file_name": "batch_14/000003.jpg"
+    },
+    {
+      "id": 508,
+      "file_name": "batch_14/000007.jpg"
+    },
+    {
+      "id": 509,
+      "file_name": "batch_14/000008.jpg"
+    },
+    {
+      "id": 511,
+      "file_name": "batch_14/000010.jpg"
+    },
+    {
+      "id": 534,
+      "file_name": "batch_14/000033.jpg"
+    },
+    {
+      "id": 536,
+      "file_name": "batch_14/000035.jpg"
+    },
+    {
+      "id": 540,
+      "file_name": "batch_14/000039.jpg"
+    },
+    {
+      "id": 543,
+      "file_name": "batch_14/000042.jpg"
+    },
+    {
+      "id": 557,
+      "file_name": "batch_14/000056.jpg"
+    },
+    {
+      "id": 566,
+      "file_name": "batch_14/000065.jpg"
+    },
+    {
+      "id": 570,
+      "file_name": "batch_14/000069.jpg"
+    },
+    {
+      "id": 571,
+      "file_name": "batch_14/000070.jpg"
+    },
+    {
+      "id": 577,
+      "file_name": "batch_14/000076.jpg"
+    },
+    {
+      "id": 583,
+      "file_name": "batch_14/000082.jpg"
+    },
+    {
+      "id": 584,
+      "file_name": "batch_14/000083.jpg"
+    },
+    {
+      "id": 607,
+      "file_name": "batch_15/000006.jpg"
+    },
+    {
+      "id": 613,
+      "file_name": "batch_15/000012.jpg"
+    },
+    {
+      "id": 614,
+      "file_name": "batch_15/000013.jpg"
+    },
+    {
+      "id": 619,
+      "file_name": "batch_15/000018.jpg"
+    },
+    {
+      "id": 625,
+      "file_name": "batch_15/000024.jpg"
+    },
+    {
+      "id": 631,
+      "file_name": "batch_15/000030.jpg"
+    },
+    {
+      "id": 642,
+      "file_name": "batch_15/000041.jpg"
+    },
+    {
+      "id": 643,
+      "file_name": "batch_15/000042.jpg"
+    },
+    {
+      "id": 647,
+      "file_name": "batch_15/000046.jpg"
+    },
+    {
+      "id": 672,
+      "file_name": "batch_15/000071.jpg"
+    },
+    {
+      "id": 676,
+      "file_name": "batch_15/000075.jpg"
+    },
+    {
+      "id": 678,
+      "file_name": "batch_15/000077.jpg"
+    },
+    {
+      "id": 680,
+      "file_name": "batch_15/000079.jpg"
+    },
+    {
+      "id": 683,
+      "file_name": "batch_15/000082.jpg"
+    },
+    {
+      "id": 694,
+      "file_name": "batch_2/000010.JPG"
+    },
+    {
+      "id": 702,
+      "file_name": "batch_2/000020.JPG"
+    },
+    {
+      "id": 707,
+      "file_name": "batch_2/000025.JPG"
+    },
+    {
+      "id": 714,
+      "file_name": "batch_2/000034.JPG"
+    },
+    {
+      "id": 716,
+      "file_name": "batch_2/000036.JPG"
+    },
+    {
+      "id": 719,
+      "file_name": "batch_2/000039.JPG"
+    },
+    {
+      "id": 724,
+      "file_name": "batch_2/000044.JPG"
+    },
+    {
+      "id": 725,
+      "file_name": "batch_2/000046.JPG"
+    },
+    {
+      "id": 732,
+      "file_name": "batch_2/000054.JPG"
+    },
+    {
+      "id": 746,
+      "file_name": "batch_2/000069.JPG"
+    },
+    {
+      "id": 756,
+      "file_name": "batch_2/000080.JPG"
+    },
+    {
+      "id": 776,
+      "file_name": "batch_2/000099.JPG"
+    },
+    {
+      "id": 783,
+      "file_name": "batch_3/IMG_4994.JPG"
+    },
+    {
+      "id": 799,
+      "file_name": "batch_3/IMG_5049.JPG"
+    },
+    {
+      "id": 816,
+      "file_name": "batch_3/IMG_4862.JPG"
+    },
+    {
+      "id": 818,
+      "file_name": "batch_3/IMG_4868.JPG"
+    },
+    {
+      "id": 824,
+      "file_name": "batch_3/IMG_4878.JPG"
+    },
+    {
+      "id": 826,
+      "file_name": "batch_3/IMG_4883.JPG"
+    },
+    {
+      "id": 832,
+      "file_name": "batch_3/IMG_4897.JPG"
+    },
+    {
+      "id": 833,
+      "file_name": "batch_3/IMG_4898.JPG"
+    },
+    {
+      "id": 841,
+      "file_name": "batch_3/IMG_4916.JPG"
+    },
+    {
+      "id": 843,
+      "file_name": "batch_3/IMG_4919.JPG"
+    },
+    {
+      "id": 844,
+      "file_name": "batch_3/IMG_4921.JPG"
+    },
+    {
+      "id": 858,
+      "file_name": "batch_3/IMG_4966.JPG"
+    },
+    {
+      "id": 867,
+      "file_name": "batch_3/IMG_5037.JPG"
+    },
+    {
+      "id": 875,
+      "file_name": "batch_4/000032.JPG"
+    },
+    {
+      "id": 880,
+      "file_name": "batch_4/000003.JPG"
+    },
+    {
+      "id": 882,
+      "file_name": "batch_4/000005.JPG"
+    },
+    {
+      "id": 889,
+      "file_name": "batch_4/000012.JPG"
+    },
+    {
+      "id": 904,
+      "file_name": "batch_4/000029.JPG"
+    },
+    {
+      "id": 907,
+      "file_name": "batch_4/000035.JPG"
+    },
+    {
+      "id": 918,
+      "file_name": "batch_4/000048.JPG"
+    },
+    {
+      "id": 931,
+      "file_name": "batch_4/000061.JPG"
+    },
+    {
+      "id": 936,
+      "file_name": "batch_4/000068.JPG"
+    },
+    {
+      "id": 938,
+      "file_name": "batch_4/000070.JPG"
+    },
+    {
+      "id": 942,
+      "file_name": "batch_4/000074.JPG"
+    },
+    {
+      "id": 947,
+      "file_name": "batch_4/000081.JPG"
+    },
+    {
+      "id": 956,
+      "file_name": "batch_4/000090.JPG"
+    },
+    {
+      "id": 963,
+      "file_name": "batch_4/000098.JPG"
+    },
+    {
+      "id": 968,
+      "file_name": "batch_5/000075.JPG"
+    },
+    {
+      "id": 976,
+      "file_name": "batch_5/000085.JPG"
+    },
+    {
+      "id": 985,
+      "file_name": "batch_5/000094.JPG"
+    },
+    {
+      "id": 994,
+      "file_name": "batch_5/000064.JPG"
+    },
+    {
+      "id": 996,
+      "file_name": "batch_5/000067.JPG"
+    },
+    {
+      "id": 1029,
+      "file_name": "batch_5/000012.JPG"
+    },
+    {
+      "id": 1035,
+      "file_name": "batch_5/000018.JPG"
+    },
+    {
+      "id": 1036,
+      "file_name": "batch_5/000019.JPG"
+    },
+    {
+      "id": 1040,
+      "file_name": "batch_5/000023.JPG"
+    },
+    {
+      "id": 1052,
+      "file_name": "batch_5/000036.JPG"
+    },
+    {
+      "id": 1070,
+      "file_name": "batch_5/000056.JPG"
+    },
+    {
+      "id": 1087,
+      "file_name": "batch_6/000094.JPG"
+    },
+    {
+      "id": 1101,
+      "file_name": "batch_6/000078.JPG"
+    },
+    {
+      "id": 1107,
+      "file_name": "batch_6/000072.JPG"
+    },
+    {
+      "id": 1110,
+      "file_name": "batch_6/000069.JPG"
+    },
+    {
+      "id": 1112,
+      "file_name": "batch_6/000066.JPG"
+    },
+    {
+      "id": 1127,
+      "file_name": "batch_6/000051.JPG"
+    },
+    {
+      "id": 1135,
+      "file_name": "batch_6/000042.JPG"
+    },
+    {
+      "id": 1137,
+      "file_name": "batch_6/000040.JPG"
+    },
+    {
+      "id": 1138,
+      "file_name": "batch_6/000039.JPG"
+    },
+    {
+      "id": 1150,
+      "file_name": "batch_6/000026.JPG"
+    },
+    {
+      "id": 1153,
+      "file_name": "batch_6/000023.JPG"
+    },
+    {
+      "id": 1155,
+      "file_name": "batch_6/000021.JPG"
+    },
+    {
+      "id": 1157,
+      "file_name": "batch_6/000019.JPG"
+    },
+    {
+      "id": 1163,
+      "file_name": "batch_6/000011.JPG"
+    },
+    {
+      "id": 1166,
+      "file_name": "batch_6/000008.JPG"
+    },
+    {
+      "id": 1169,
+      "file_name": "batch_6/000005.JPG"
+    },
+    {
+      "id": 1170,
+      "file_name": "batch_6/000003.JPG"
+    },
+    {
+      "id": 1174,
+      "file_name": "batch_7/000001.JPG"
+    },
+    {
+      "id": 1175,
+      "file_name": "batch_7/000002.JPG"
+    },
+    {
+      "id": 1180,
+      "file_name": "batch_7/000008.JPG"
+    },
+    {
+      "id": 1186,
+      "file_name": "batch_7/000015.JPG"
+    },
+    {
+      "id": 1187,
+      "file_name": "batch_7/000016.JPG"
+    },
+    {
+      "id": 1196,
+      "file_name": "batch_7/000025.JPG"
+    },
+    {
+      "id": 1199,
+      "file_name": "batch_7/000031.JPG"
+    },
+    {
+      "id": 1213,
+      "file_name": "batch_7/000049.JPG"
+    },
+    {
+      "id": 1223,
+      "file_name": "batch_7/000060.JPG"
+    },
+    {
+      "id": 1225,
+      "file_name": "batch_7/000063.JPG"
+    },
+    {
+      "id": 1233,
+      "file_name": "batch_7/000071.JPG"
+    },
+    {
+      "id": 1234,
+      "file_name": "batch_7/000072.JPG"
+    },
+    {
+      "id": 1248,
+      "file_name": "batch_7/000087.JPG"
+    },
+    {
+      "id": 1253,
+      "file_name": "batch_7/000092.JPG"
+    },
+    {
+      "id": 1258,
+      "file_name": "batch_7/000097.JPG"
+    },
+    {
+      "id": 1262,
+      "file_name": "batch_7/000102.JPG"
+    },
+    {
+      "id": 1263,
+      "file_name": "batch_7/000103.JPG"
+    },
+    {
+      "id": 1268,
+      "file_name": "batch_7/000109.JPG"
+    },
+    {
+      "id": 1269,
+      "file_name": "batch_7/000110.JPG"
+    },
+    {
+      "id": 1277,
+      "file_name": "batch_7/000119.JPG"
+    },
+    {
+      "id": 1278,
+      "file_name": "batch_7/000120.JPG"
+    },
+    {
+      "id": 1293,
+      "file_name": "batch_7/000136.JPG"
+    },
+    {
+      "id": 1298,
+      "file_name": "batch_7/000141.JPG"
+    },
+    {
+      "id": 1320,
+      "file_name": "batch_8/000020.jpg"
+    },
+    {
+      "id": 1322,
+      "file_name": "batch_8/000022.jpg"
+    },
+    {
+      "id": 1328,
+      "file_name": "batch_8/000028.jpg"
+    },
+    {
+      "id": 1339,
+      "file_name": "batch_8/000039.jpg"
+    },
+    {
+      "id": 1344,
+      "file_name": "batch_8/000044.jpg"
+    },
+    {
+      "id": 1350,
+      "file_name": "batch_8/000050.jpg"
+    },
+    {
+      "id": 1355,
+      "file_name": "batch_8/000055.jpg"
+    },
+    {
+      "id": 1356,
+      "file_name": "batch_8/000056.jpg"
+    },
+    {
+      "id": 1363,
+      "file_name": "batch_8/000063.jpg"
+    },
+    {
+      "id": 1371,
+      "file_name": "batch_8/000071.jpg"
+    },
+    {
+      "id": 1388,
+      "file_name": "batch_8/000088.jpg"
+    },
+    {
+      "id": 1397,
+      "file_name": "batch_8/000097.jpg"
+    },
+    {
+      "id": 1414,
+      "file_name": "batch_9/000014.jpg"
+    },
+    {
+      "id": 1434,
+      "file_name": "batch_9/000034.jpg"
+    },
+    {
+      "id": 1435,
+      "file_name": "batch_9/000035.jpg"
+    },
+    {
+      "id": 1437,
+      "file_name": "batch_9/000037.jpg"
+    },
+    {
+      "id": 1448,
+      "file_name": "batch_9/000048.jpg"
+    },
+    {
+      "id": 1451,
+      "file_name": "batch_9/000051.jpg"
+    },
+    {
+      "id": 1452,
+      "file_name": "batch_9/000052.jpg"
+    },
+    {
+      "id": 1455,
+      "file_name": "batch_9/000055.jpg"
+    },
+    {
+      "id": 1457,
+      "file_name": "batch_9/000057.jpg"
+    },
+    {
+      "id": 1461,
+      "file_name": "batch_9/000061.jpg"
+    },
+    {
+      "id": 1476,
+      "file_name": "batch_9/000076.jpg"
+    },
+    {
+      "id": 1484,
+      "file_name": "batch_9/000084.jpg"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+# Nadhif · TACO → Nadhif class taxonomy
+#
+# The mapping is exhaustive: every one of TACO's 60 categories appears exactly
+# once below, and ml/data/prepare_taco.py fails if that is not true.
+#
+# `trainable: true` classes become model output classes. Classes with too few
+# examples to train honestly are still defined (so the UI taxonomy stays
+# stable) but are merged into `mixed` for training, and that merge is reported
+# in docs/DATA.md with the real annotation counts.
+version: 1
+seed: 42
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+
+classes:
+  - slug: plastic
+    trainable: true
+    rationale: "Dominant material in TACO (bottles, film, bags, caps, cups, foam, straws)."
+    taco_categories:
+      - Plastic film
+      - Clear plastic bottle
+      - Other plastic
+      - Other plastic wrapper
+      - Plastic bottle cap
+      - Plastic straw
+      - Styrofoam piece
+      - Disposable plastic cup
+      - Plastic lid
+      - Single-use carrier bag
+      - Other plastic bottle
+      - Crisp packet
+      - Disposable food container
+      - Plastic utensils
+      - Garbage bag
+      - Foam food container
+      - Foam cup
+      - Spread tub
+      - Squeezable tube
+      - Other plastic container
+      - Six pack rings
+      - Tupperware
+      - Plastic glooves
+      - Polypropylene bag
+      - Other plastic cup
+      - Plastified paper bag
+
+  - slug: metal
+    trainable: true
+    rationale: "Cans, caps, foil and scrap metal are visually distinct and frequent enough to learn."
+    taco_categories:
+      - Drink can
+      - Pop tab
+      - Metal bottle cap
+      - Aluminium foil
+      - Food Can
+      - Scrap metal
+      - Aerosol
+      - Metal lid
+      - Aluminium blister pack
+      - Carded blister pack
+
+  - slug: cardboard
+    trainable: true
+    rationale: "Paper and cartons share a flat, matte look; merged to avoid ambiguous per-class labels."
+    taco_categories:
+      - Other carton
+      - Normal paper
+      - Paper cup
+      - Corrugated carton
+      - Drink carton
+      - Tissues
+      - Meal carton
+      - Paper bag
+      - Magazine paper
+      - Wrapping paper
+      - Egg carton
+      - Toilet tube
+      - Paper straw
+      - Pizza box
+
+  - slug: glass
+    trainable: true
+    rationale: "Bottles, jars, cups and broken glass are visually coherent and potentially hazardous."
+    taco_categories:
+      - Broken glass
+      - Glass bottle
+      - Glass cup
+      - Glass jar
+
+  - slug: cigarette
+    trainable: true
+    rationale: "The single most annotated TACO category. Kept separate so its small-object failure modes stay visible instead of hiding inside a merge."
+    taco_categories:
+      - Cigarette
+
+  - slug: mixed
+    trainable: true
+    rationale: "Catch-all for unlabeled litter, rope and the classes we cannot train honestly. A predicted mixed box still means waste is present."
+    taco_categories:
+      - Unlabeled litter
+      - Rope & strings
+
+  - slug: textile
+    trainable: false
+    merged_into: mixed
+    rationale: "Only a handful of shoes/gloves in TACO; not enough to learn."
+    taco_categories:
+      - Shoe
+
+  - slug: organic
+    trainable: false
+    merged_into: mixed
+    rationale: "Food waste has very few annotations in TACO; a per-class metric would be misleading."
+    taco_categories:
+      - Food waste
+
+  - slug: e_waste
+    trainable: false
+    merged_into: mixed
+    rationale: "Batteries are rare in TACO. Kept as a future class for the bulky-waste datasets in Phase 5."
+    taco_categories:
+      - Battery

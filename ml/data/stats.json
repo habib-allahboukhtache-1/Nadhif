@@ -1,0 +1,102 @@
+{
+  "source": "TACO annotations.json",
+  "taco_images": 1500,
+  "images_used": 1500,
+  "taco_annotations": 4784,
+  "seed": 42,
+  "classes": {
+    "plastic": {
+      "trainable": true,
+      "merged_into": null,
+      "annotations": 2252,
+      "median_bbox_area_px": 55588.0
+    },
+    "metal": {
+      "trainable": true,
+      "merged_into": null,
+      "annotations": 551,
+      "median_bbox_area_px": 47368.0
+    },
+    "cardboard": {
+      "trainable": true,
+      "merged_into": null,
+      "annotations": 497,
+      "median_bbox_area_px": 142415.0
+    },
+    "glass": {
+      "trainable": true,
+      "merged_into": null,
+      "annotations": 254,
+      "median_bbox_area_px": 13900.0
+    },
+    "cigarette": {
+      "trainable": true,
+      "merged_into": null,
+      "annotations": 667,
+      "median_bbox_area_px": 1656.0
+    },
+    "mixed": {
+      "trainable": true,
+      "merged_into": null,
+      "annotations": 563,
+      "median_bbox_area_px": 6726.0
+    },
+    "textile": {
+      "trainable": false,
+      "merged_into": "mixed",
+      "annotations": null,
+      "median_bbox_area_px": null
+    },
+    "organic": {
+      "trainable": false,
+      "merged_into": "mixed",
+      "annotations": null,
+      "median_bbox_area_px": null
+    },
+    "e_waste": {
+      "trainable": false,
+      "merged_into": "mixed",
+      "annotations": null,
+      "median_bbox_area_px": null
+    }
+  },
+  "splits": {
+    "train": {
+      "images": 1050,
+      "annotations": 3215,
+      "per_class": {
+        "cardboard": 353,
+        "cigarette": 413,
+        "glass": 216,
+        "metal": 391,
+        "mixed": 328,
+        "plastic": 1514
+      }
+    },
+    "val": {
+      "images": 225,
+      "annotations": 823,
+      "per_class": {
+        "cardboard": 59,
+        "cigarette": 98,
+        "glass": 15,
+        "metal": 93,
+        "mixed": 156,
+        "plastic": 402
+      }
+    },
+    "test": {
+      "images": 225,
+      "annotations": 746,
+      "per_class": {
+        "cardboard": 85,
+        "cigarette": 156,
+        "glass": 23,
+        "metal": 67,
+        "mixed": 79,
+        "plastic": 336
+      }
+    }
+  },
+  "note": "Counts computed from the official TACO annotations with ml/data/prepare_taco.py."
+}
