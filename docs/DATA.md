@@ -4,17 +4,18 @@
 
 ## 1. Primary dataset: TACO (Trash Annotations in Context)
 
-| Property            | Value                                                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------ |
-| Website             | http://tacodataset.org                                                                     |
-| Repository          | https://github.com/pedropro/TACO (MIT license on the **toolkit/annotations repo**)         |
-| Paper               | TACO: Trash Annotations in Context for Litter Detection (arXiv 2003.06975)                 |
-| Images              | **1,500** (verified from `annotations.json`)                                               |
-| Annotations         | **4,784** instance annotations, COCO format                                                |
-| Categories          | **60** TACO categories in 28 super-categories                                              |
-| Image hosting       | Flickr originals mirrored to `img.tacodataset.org`; Zenodo DOI `10.5281/zenodo.3587843`    |
-| Annotation download | `https://raw.githubusercontent.com/pedropro/TACO/master/data/annotations.json` (used here) |
-| Image download      | `python3 download.py` (upstream) or our resumable `ml/data/download_taco.py`               |
+| Property            | Value                                                                                         |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| Website             | http://tacodataset.org                                                                        |
+| Repository          | https://github.com/pedropro/TACO (MIT license on the **toolkit/annotations repo**)            |
+| Paper               | TACO: Trash Annotations in Context for Litter Detection (arXiv 2003.06975)                    |
+| Images              | **1,500** (verified from `annotations.json`)                                                  |
+| Annotations         | **4,784** instance annotations, COCO format                                                   |
+| Categories          | **60** TACO categories in 28 super-categories                                                 |
+| Image hosting       | Flickr originals mirrored to `img.tacodataset.org`; Zenodo DOI `10.5281/zenodo.3587843`       |
+| Annotation download | `https://raw.githubusercontent.com/pedropro/TACO/master/data/annotations.json` (used here)    |
+| Image download      | Official Zenodo release `TACO.zip` (2.72 GB, resumable): `https://zenodo.org/records/3587843` |
+| Release license     | **CC BY 4.0** (verified via the Zenodo record API, December 2026)                             |
 
 ### Per-image licensing (the important caveat)
 
