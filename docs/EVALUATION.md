@@ -63,12 +63,12 @@ We will report it plainly even if mAP is low. A low number with an honest error 
 ```bash
 # validation (choose thresholds)
 python ml/evaluate.py --exp ml/configs/nadhif_yolox_nano.py --checkpoint <best_ckpt> \
-  --ann ml/data/nadhif_coco/val.json --images ml/data/images --out ml/artifacts/eval_val \
+  --ann ml/data/nadhif_coco/annotations/val.json --images ml/data/images --out ml/artifacts/eval_val \
   --tsize 640 --conf 0.3 --nms 0.45
 
 # test (once)
 python ml/evaluate.py --exp ml/configs/nadhif_yolox_nano.py --checkpoint <best_ckpt> \
-  --ann ml/data/nadhif_coco/test.json --images ml/data/images --out ml/artifacts/eval_test \
+  --ann ml/data/nadhif_coco/annotations/test.json --images ml/data/images --out ml/artifacts/eval_test \
   --tsize 640 --conf 0.3 --nms 0.45
 
 # local set (once, after freezing)

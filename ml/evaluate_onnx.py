@@ -8,7 +8,7 @@ NOT YET RUN here (no model artifacts in this environment).
 
 Usage:
     python ml/evaluate_onnx.py --onnx ml/artifacts/onnx/nadhif-detector-640-fp16.onnx \
-      --ann ml/data/nadhif_coco/val.json --images ml/data/images --tsize 640 --out ml/artifacts/eval_onnx
+      --ann ml/data/nadhif_coco/annotations/val.json --images ml/data/images --tsize 640 --out ml/artifacts/eval_onnx
 """
 import argparse
 import json

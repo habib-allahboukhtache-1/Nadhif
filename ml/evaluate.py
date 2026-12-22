@@ -13,7 +13,7 @@ Usage (after the notebook installed YOLOX and our requirements):
     python ml/evaluate.py \
       --exp ml/configs/nadhif_yolox_nano.py \
       --checkpoint YOLOX_outputs/nadhif-yolox-nano/best_ckpt.pth \
-      --ann ml/data/nadhif_coco/test.json \
+      --ann ml/data/nadhif_coco/annotations/test.json \
       --images ml/data/images \
       --out ml/artifacts/eval_test \
       --conf 0.3 --nms 0.45 --tsize 640

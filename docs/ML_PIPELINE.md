@@ -66,7 +66,7 @@ Choose thresholds on **validation only**, then evaluate the test split once:
 ```bash
 python ml/evaluate.py --exp ml/configs/nadhif_yolox_nano.py \
   --checkpoint YOLOX_outputs/nadhif-yolox-nano/best_ckpt.pth \
-  --ann ml/data/nadhif_coco/val.json --images ml/data/images \
+  --ann ml/data/nadhif_coco/annotations/val.json --images ml/data/images \
   --out ml/artifacts/eval_val --tsize 640 --conf 0.3 --nms 0.45
 ```
 
@@ -85,7 +85,7 @@ Accuracy per variant:
 
 ```bash
 python ml/evaluate_onnx.py --onnx ml/artifacts/onnx/nadhif-detector-640-fp16.onnx \
-  --ann ml/data/nadhif_coco/val.json --images ml/data/images --tsize 640
+  --ann ml/data/nadhif_coco/annotations/val.json --images ml/data/images --tsize 640
 ```
 
 ## 7 · Parity (⏳)

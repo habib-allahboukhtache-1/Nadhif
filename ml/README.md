@@ -29,6 +29,6 @@ Full steps: [`docs/ML_PIPELINE.md`](../docs/ML_PIPELINE.md) · Data & licenses: 
 ```bash
 python ml/data/prepare_taco.py --annotations ml/data/annotations.json --images-dir ml/data/images
 python -m yolox.tools.train -f ml/configs/nadhif_yolox_nano.py -d 1 -b 16 --fp16
-python ml/evaluate.py --exp ml/configs/nadhif_yolox_nano.py --checkpoint <ckpt> --ann ml/data/nadhif_coco/val.json --images ml/data/images --out ml/artifacts/eval_val
+python ml/evaluate.py --exp ml/configs/nadhif_yolox_nano.py --checkpoint <ckpt> --ann ml/data/nadhif_coco/annotations/val.json --images ml/data/images --out ml/artifacts/eval_val
 python ml/export_onnx.py --exp ml/configs/nadhif_yolox_nano.py --checkpoint <ckpt> --sizes 640 416
 ```

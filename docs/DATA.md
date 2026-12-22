@@ -121,7 +121,7 @@ The local set is used **once**, after the model is frozen, with `ml/evaluate.py 
 ml/data/
   annotations.json        # official TACO annotations (downloaded)
   images/                 # 1500 TACO images (downloaded)
-  nadhif_coco/            # prepared train/val/test COCO files
+  nadhif_coco/            # prepared COCO: annotations/{train,val,test}.json + train2017/val2017/test2017/ image dirs (YOLOX layout)
   splits/                 # committed: deterministic image ids
   stats.json              # committed: class counts + median areas
   taxonomy.yaml           # committed: the mapping

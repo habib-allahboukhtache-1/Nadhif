@@ -159,7 +159,7 @@ def main() -> None:
     # YOLOX expects <data_dir>/annotations/<split>.json and
     # <data_dir>/{train2017,val2017}/<file_name>. Symlink the flat image folder
     # instead of copying 1,500 images per split.
-    if args.images_dir is not None and not args.allow_missing_images:
+    if args.images_dir is not None:
         for name in ("train2017", "val2017", "test2017"):
             link = args.out_dir / name
             if link.exists() or link.is_symlink():
@@ -169,6 +169,12 @@ def main() -> None:
                 os.symlink(target, link, target_is_directory=True)
             except OSError as error:
                 print(f"[prepare] could not create {name} symlink ({error}); YOLOX will not find images")
+
+    # Remove legacy root-level copies from earlier layouts.
+    for split in ("train", "val", "test"):
+        legacy = args.out_dir / f"{split}.json"
+        if legacy.is_symlink() or legacy.exists():
+            legacy.unlink()
 
     coco_categories = [
         {
@@ -191,6 +197,7 @@ def main() -> None:
         }
         with (args.splits_dir / f"{split}.json").open("w", encoding="utf-8") as handle:
             json.dump(manifest, handle, indent=2)
+            handle.write("\n")
 
         split_images = [image_by_id[image_id] for image_id in sorted(ids)]
         split_annotations = []
@@ -222,6 +229,7 @@ def main() -> None:
         }
         with (annotations_dir / f"{split}.json").open("w", encoding="utf-8") as handle:
             json.dump(coco, handle)
+            handle.write("\n")
 
         per_class = Counter(
             next(c for c in model_classes if class_index[c["slug"]] == ann["category_id"])["slug"]
@@ -235,6 +243,7 @@ def main() -> None:
 
     with args.stats_out.open("w", encoding="utf-8") as handle:
         json.dump(stats, handle, indent=2)
+        handle.write("\n")
 
     print(f"[prepare] images used: {len(images)} -- annotations: {sum(category_counts.values())}")
     for split, summary in stats["splits"].items():
