@@ -24,6 +24,7 @@ Runs inside the Kaggle/Colab notebook (or locally with annotations only):
 """
 import argparse
 import json
+import os
 import random
 import statistics
 from collections import Counter, defaultdict
@@ -152,6 +153,22 @@ def main() -> None:
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     args.splits_dir.mkdir(parents=True, exist_ok=True)
+    annotations_dir = args.out_dir / "annotations"
+    annotations_dir.mkdir(parents=True, exist_ok=True)
+
+    # YOLOX expects <data_dir>/annotations/<split>.json and
+    # <data_dir>/{train2017,val2017}/<file_name>. Symlink the flat image folder
+    # instead of copying 1,500 images per split.
+    if args.images_dir is not None and not args.allow_missing_images:
+        for name in ("train2017", "val2017", "test2017"):
+            link = args.out_dir / name
+            if link.exists() or link.is_symlink():
+                continue
+            target = os.path.relpath(args.images_dir.resolve(), args.out_dir.resolve())
+            try:
+                os.symlink(target, link, target_is_directory=True)
+            except OSError as error:
+                print(f"[prepare] could not create {name} symlink ({error}); YOLOX will not find images")
 
     coco_categories = [
         {
@@ -203,7 +220,7 @@ def main() -> None:
             "annotations": split_annotations,
             "categories": coco_categories,
         }
-        with (args.out_dir / f"{split}.json").open("w", encoding="utf-8") as handle:
+        with (annotations_dir / f"{split}.json").open("w", encoding="utf-8") as handle:
             json.dump(coco, handle)
 
         per_class = Counter(
