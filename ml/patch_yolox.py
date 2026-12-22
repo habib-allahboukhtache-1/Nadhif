@@ -28,9 +28,10 @@ PATCHES = [
         "new": """        n_candidate_k = min(10, pair_wise_ious.size(1))
         if n_candidate_k == 0:
             # Nadhif: no anchor center falls inside any GT box (tiny boxes); nothing to match.
+            # Note: this YOLOX returns (num_fg, gt_matched_classes, pred_ious, matched_gt_inds).
             fg_mask[fg_mask.clone()] = False
             empty = cost.new_zeros((0,))
-            return empty.long(), fg_mask, empty, empty.long(), 0
+            return 0, empty.long(), empty, empty.long()
         topk_ious, _ = torch.topk(pair_wise_ious, n_candidate_k, dim=1)""",
     },
     {
