@@ -44,6 +44,8 @@ class Exp(MyExp):
         self.test_ann = "test.json"
 
         # --- Training schedule --------------------------------------------
+        # Keep only the latest and best checkpoints (Kaggle disk is limited).
+        self.save_history_ckpt = False
         self.max_epoch = 100
         self.warmup_epochs = 3
         self.eval_interval = 5
