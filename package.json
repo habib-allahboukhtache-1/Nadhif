@@ -23,6 +23,7 @@
     "db:types": "node scripts/db-types.mjs",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
+    "db:combine": "node scripts/combine-migrations.mjs",
     "severity:sql": "node scripts/gen-severity-sql.mjs",
     "seed:demo": "pnpm --filter @nadhif/web seed:demo",
     "format": "prettier --write .",
