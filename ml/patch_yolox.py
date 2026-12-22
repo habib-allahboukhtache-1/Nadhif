@@ -21,6 +21,19 @@ from pathlib import Path
 
 PATCHES = [
     {
+        "name": "simota-early-return",
+        "marker": "# Nadhif: no anchor center falls inside any GT box",
+        "old": """        n_candidate_k = min(10, pair_wise_ious.size(1))
+        topk_ious, _ = torch.topk(pair_wise_ious, n_candidate_k, dim=1)""",
+        "new": """        n_candidate_k = min(10, pair_wise_ious.size(1))
+        if n_candidate_k == 0:
+            # Nadhif: no anchor center falls inside any GT box (tiny boxes); nothing to match.
+            fg_mask[fg_mask.clone()] = False
+            empty = cost.new_zeros((0,))
+            return empty.long(), fg_mask, empty, empty.long(), 0
+        topk_ious, _ = torch.topk(pair_wise_ious, n_candidate_k, dim=1)""",
+    },
+    {
         "name": "simota-empty-row",
         "marker": "# Nadhif: skip empty SimOTA rows",
         "old": """        for gt_idx in range(num_gt):
