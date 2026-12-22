@@ -18,7 +18,7 @@
 
 ### Per-image licensing (the important caveat)
 
-The TACO repo is MIT-licensed, but the **images are not all MIT**. The `license` field of the 1,500 images in the official annotations is:
+The TACO repo is MIT-licensed, the Zenodo dataset release is **CC BY 4.0**, but the **images are not all uniform**: many come from Flickr/OpenLitterMap with their own licenses. The `license` field of the 1,500 images in the official annotations is:
 
 | Value                                   | Images  |
 | --------------------------------------- | ------- |
