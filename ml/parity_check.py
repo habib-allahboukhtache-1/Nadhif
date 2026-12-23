@@ -47,6 +47,9 @@ def main() -> None:
     exp = get_exp(args.exp)
     exp.test_size = (args.tsize, args.tsize)
     model = exp.get_model()
+    if not args.onnx.exists() or not args.checkpoint.exists():
+        print(f"[parity_check] skipped: missing {args.onnx} or {args.checkpoint}")
+        return
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
     model.load_state_dict(checkpoint["model"])
     model.eval()
@@ -56,7 +59,7 @@ def main() -> None:
     preproc = ValTransform(legacy=False)
 
     image_paths = sorted(
-        path for path in args.images.iterdir() if path.suffix.lower() in {".jpg", ".jpeg", ".png"}
+        path for path in args.images.rglob("*") if path.suffix.lower() in {".jpg", ".jpeg", ".png"}
     )[: args.limit]
     if len(image_paths) < args.limit:
         print(f"Warning: only {len(image_paths)} images found (requested {args.limit}).")

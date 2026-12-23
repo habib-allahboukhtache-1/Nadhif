@@ -93,6 +93,9 @@ def main() -> None:
     args = parser.parse_args()
 
     args.out.mkdir(parents=True, exist_ok=True)
+    if not args.onnx.exists():
+        print(f"[evaluate_onnx] skipped: {args.onnx} does not exist")
+        return
     session = ort.InferenceSession(str(args.onnx), providers=["CPUExecutionProvider"])
     input_name = session.get_inputs()[0].name
     num_classes = (session.get_outputs()[0].shape[-1] or 11) - 5

@@ -97,10 +97,28 @@ def main() -> None:
     (args.out / "predictions.json").write_text(json.dumps(predictions), encoding="utf-8")
 
     if not predictions:
+        # Keep the metric keys so downstream cells (log_result) never crash.
         (args.out / "metrics.json").write_text(
-            json.dumps({"error": "no predictions above threshold", "conf": args.conf}), encoding="utf-8"
+            json.dumps(
+                {
+                    "dataset": str(args.ann),
+                    "images": len(coco_gt.getImgIds()),
+                    "predictions": 0,
+                    "conf": args.conf,
+                    "map50": 0.0,
+                    "map50_95": 0.0,
+                    "map75": 0.0,
+                    "mar100": 0.0,
+                    "per_class_ap50": {
+                        category["name"]: 0.0
+                        for category in coco_gt.loadCats(coco_gt.getCatIds())
+                    },
+                    "note": "no predictions above threshold",
+                }
+            ),
+            encoding="utf-8",
         )
-        print("No predictions - metrics not computed.")
+        print("No predictions - metrics recorded as zero.")
         return
 
     coco_dt = coco_gt.loadRes(str(args.out / "predictions.json"))
