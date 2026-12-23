@@ -37,7 +37,17 @@ def download(url: str, target: Path, retries: int) -> tuple[bool, str]:
 
     for attempt in range(1, retries + 1):
         try:
-            request = urllib.request.Request(url, headers={"User-Agent": "Nadhif-dataset/1.0"})
+            request = urllib.request.Request(
+                url,
+                headers={
+                    # Flickr (and many mirrors) reject non-browser user agents.
+                    "User-Agent": (
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                        "AppleWebKit/537.36 (KHTML, like Gecko) "
+                        "Chrome/126.0 Safari/537.36"
+                    )
+                },
+            )
             with urllib.request.urlopen(request, timeout=60) as response:
                 data = response.read()
             temp = target.with_suffix(target.suffix + ".part")
