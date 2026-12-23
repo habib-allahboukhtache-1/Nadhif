@@ -9,8 +9,18 @@ Small API adjustments may be needed if the pinned upstream YOLOX commit changes;
 the notebook records the resolved commit in the run log.
 """
 import os
+import sys
+from pathlib import Path
 
 from yolox.exp import Exp as MyExp
+
+# Upstream YOLOX's SimOTA crashes on GT boxes with no candidate anchor (tiny
+# TACO boxes). Apply the idempotent guard from ml/patch_yolox.py before the
+# model is built, so any entry point (train, evaluate, export) is protected.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from patch_yolox import patch_yolox  # noqa: E402
+
+patch_yolox(Path(sys.modules["yolox"].__file__).resolve().parent.parent)
 
 
 class Exp(MyExp):

@@ -60,19 +60,9 @@ PATCHES = [
 ]
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
-    )
-    parser.add_argument(
-        "--yolox-dir",
-        type=Path,
-        default=Path(os.environ.get("YOLOX_DIR", "YOLOX")),
-        help="Root of the YOLOX checkout (default: $YOLOX_DIR or ./YOLOX).",
-    )
-    args = parser.parse_args()
-
-    target = args.yolox_dir / "yolox" / "models" / "yolo_head.py"
+def patch_yolox(yolox_dir: Path) -> list[str]:
+    """Apply every patch to the YOLOX checkout; returns the names applied now."""
+    target = yolox_dir / "yolox" / "models" / "yolo_head.py"
     if not target.exists():
         raise SystemExit(f"[patch_yolox] not found: {target}")
 
@@ -94,6 +84,21 @@ def main() -> None:
     if applied:
         target.write_text(text, encoding="utf-8")
         print(f"[patch_yolox] wrote {target}")
+    return applied
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "--yolox-dir",
+        type=Path,
+        default=Path(os.environ.get("YOLOX_DIR", "YOLOX")),
+        help="Root of the YOLOX checkout (default: $YOLOX_DIR or ./YOLOX).",
+    )
+    args = parser.parse_args()
+    patch_yolox(args.yolox_dir)
 
 
 if __name__ == "__main__":
