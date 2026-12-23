@@ -31,6 +31,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import yaml
+from PIL import Image
 
 
 def load_taxonomy(path: Path) -> dict:
@@ -77,19 +78,36 @@ def main() -> None:
     if unknown:
         raise SystemExit(f"TACO categories missing from taxonomy.yaml: {unknown}")
 
-    # Keep only images that exist locally, unless explicitly allowed.
+    # Keep only images that exist locally (and, when possible, match the
+    # annotation size), unless explicitly allowed.
     images = []
     missing = 0
+    mismatched = 0
     for image in taco["images"]:
         if args.images_dir is None or args.allow_missing_images:
             images.append(image)
             continue
-        if (args.images_dir / image["file_name"]).exists():
-            images.append(image)
-        else:
+        path = args.images_dir / image["file_name"]
+        if not path.exists():
             missing += 1
+            continue
+        try:
+            with Image.open(path) as handle:
+                size = handle.size
+        except Exception:
+            missing += 1
+            continue
+        if size != (image["width"], image["height"]):
+            mismatched += 1
+            continue
+        images.append(image)
     if missing:
         print(f"[prepare] dropped {missing} images that are not present in {args.images_dir}")
+    if mismatched:
+        print(
+            f"[prepare] dropped {mismatched} images whose pixel size does not match the "
+            "annotations (wrong file linked for that name)"
+        )
     image_ids = {image["id"] for image in images}
 
     # Model classes = trainable classes, in taxonomy order.
